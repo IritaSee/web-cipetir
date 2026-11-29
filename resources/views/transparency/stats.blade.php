@@ -13,13 +13,11 @@
             'male_population' => 3250,
             'female_population' => 3170,
             'ages' => [
-                ['label' => 'Usia 0 - 5 Tahun (Balita)', 'count' => 540],
-                ['label' => 'Usia 6 - 12 Tahun (Anak / SD)', 'count' => 780],
-                ['label' => 'Usia 13 - 17 Tahun (Remaja)', 'count' => 690],
-                ['label' => 'Usia 18 - 25 Tahun (Pemuda)', 'count' => 920],
-                ['label' => 'Usia 26 - 40 Tahun (Produktif Awal)', 'count' => 1540],
-                ['label' => 'Usia 41 - 54 Tahun (Produktif Akhir)', 'count' => 1130],
-                ['label' => 'Usia 55+ Tahun (Lansia)', 'count' => 820],
+                ['label' => 'Bayi dan Balita', 'range' => '0-5 Tahun', 'count' => 540, 'icon' => asset('images/stats/bayi.png')],
+                ['label' => 'Anak-Anak', 'range' => '6-12 Tahun', 'count' => 780, 'icon' => asset('images/stats/anak.png')],
+                ['label' => 'Remaja', 'range' => '13-17 Tahun', 'count' => 690, 'icon' => asset('images/stats/remaja.png')],
+                ['label' => 'Dewasa', 'range' => '18-58 Tahun', 'count' => 3820, 'icon' => asset('images/stats/dewasa.png')],
+                ['label' => 'Lansia', 'range' => '>59 Tahun', 'count' => 590, 'icon' => asset('images/stats/lansia.png')],
             ]
         ],
         '2025' => [
@@ -29,13 +27,11 @@
             'male_population' => 3185,
             'female_population' => 3110,
             'ages' => [
-                ['label' => 'Usia 0 - 5 Tahun (Balita)', 'count' => 525],
-                ['label' => 'Usia 6 - 12 Tahun (Anak / SD)', 'count' => 770],
-                ['label' => 'Usia 13 - 17 Tahun (Remaja)', 'count' => 680],
-                ['label' => 'Usia 18 - 25 Tahun (Pemuda)', 'count' => 905],
-                ['label' => 'Usia 26 - 40 Tahun (Produktif Awal)', 'count' => 1510],
-                ['label' => 'Usia 41 - 54 Tahun (Produktif Akhir)', 'count' => 1105],
-                ['label' => 'Usia 55+ Tahun (Lansia)', 'count' => 800],
+                ['label' => 'Bayi dan Balita', 'range' => '0-5 Tahun', 'count' => 525, 'icon' => asset('images/stats/bayi.png')],
+                ['label' => 'Anak-Anak', 'range' => '6-12 Tahun', 'count' => 770, 'icon' => asset('images/stats/anak.png')],
+                ['label' => 'Remaja', 'range' => '13-17 Tahun', 'count' => 680, 'icon' => asset('images/stats/remaja.png')],
+                ['label' => 'Dewasa', 'range' => '18-58 Tahun', 'count' => 3745, 'icon' => asset('images/stats/dewasa.png')],
+                ['label' => 'Lansia', 'range' => '>59 Tahun', 'count' => 575, 'icon' => asset('images/stats/lansia.png')],
             ]
         ]
     ];
@@ -53,8 +49,8 @@
     get femalePct() {
         return ((this.current.female_population / this.current.total_population) * 100).toFixed(1);
     },
-    get maxAgeCount() {
-        return Math.max(...this.current.ages.map(a => a.count));
+    agePct(count) {
+        return ((count / this.current.total_population) * 100).toFixed(1) + '%';
     },
     formatNumber(num) {
         return new Intl.NumberFormat('id-ID').format(num);
@@ -88,28 +84,40 @@
     <!-- 4 Kartu Ringkasan Populasi -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-green">
-                <p class="text-xs font-bold text-gray-500 uppercase">Total Penduduk</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_population)"></p>
-                <span class="text-xs text-cipetir-emerald font-semibold mt-1 block">Jiwa Terdaftar</span>
+            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-green flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-gray-500 uppercase">Total Penduduk</p>
+                    <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_population)"></p>
+                    <span class="text-xs text-cipetir-emerald font-semibold mt-1 block">Jiwa Terdaftar</span>
+                </div>
+                <img src="{{ asset('images/stats/total-penduduk.png') }}" alt="Total Penduduk" class="w-12 h-12 shrink-0 object-contain rounded-xl">
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-gold">
-                <p class="text-xs font-bold text-gray-500 uppercase">Kepala Keluarga</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_kk)"></p>
-                <span class="text-xs text-amber-700 font-semibold mt-1 block">Kartu Keluarga (KK)</span>
+            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-gold flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-gray-500 uppercase">Kepala Keluarga</p>
+                    <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_kk)"></p>
+                    <span class="text-xs text-amber-700 font-semibold mt-1 block">Kartu Keluarga (KK)</span>
+                </div>
+                <img src="{{ asset('images/stats/kepala-keluarga.png') }}" alt="Kepala Keluarga" class="w-12 h-12 shrink-0 object-contain rounded-xl">
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-emerald">
-                <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Laki-Laki</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.male_population)"></p>
-                <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="malePct + '% dari Total'"></span>
+            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-emerald flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Laki-Laki</p>
+                    <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.male_population)"></p>
+                    <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="malePct + '% dari Total'"></span>
+                </div>
+                <img src="{{ asset('images/stats/laki-laki.png') }}" alt="Penduduk Laki-Laki" class="w-12 h-12 shrink-0 object-contain rounded-xl">
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-gray-900">
-                <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Perempuan</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.female_population)"></p>
-                <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="femalePct + '% dari Total'"></span>
+            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-gray-900 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Perempuan</p>
+                    <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.female_population)"></p>
+                    <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="femalePct + '% dari Total'"></span>
+                </div>
+                <img src="{{ asset('images/stats/perempuan.png') }}" alt="Penduduk Perempuan" class="w-12 h-12 shrink-0 object-contain rounded-xl">
             </div>
         </div>
     </section>
@@ -146,21 +154,17 @@
                 <span class="text-xs font-bold text-cipetir-emerald mt-2 sm:mt-0" x-text="'Total: ' + formatNumber(current.total_population) + ' Jiwa'"></span>
             </div>
 
-            <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <template x-for="(age, index) in current.ages" :key="index">
-                    <div>
-                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
-                            <span class="text-cipetir-dark" x-text="age.label"></span>
-                            <span class="text-gray-600">
-                                <strong class="text-cipetir-green" x-text="formatNumber(age.count) + ' Jiwa'"></strong>
-                                <span class="text-xs text-gray-400" x-text="' (' + ((age.count / current.total_population) * 100).toFixed(1) + '%)'"></span>
-                            </span>
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 flex items-center justify-between gap-4 hover:border-cipetir-emerald/40 hover:shadow-sm transition">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-semibold text-gray-700" x-text="age.label"></p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-cipetir-green mt-1.5" x-text="formatNumber(age.count)"></p>
+                            <span class="inline-block mt-2.5 px-2.5 py-0.5 rounded-md bg-emerald-100 text-cipetir-emerald text-[11px] font-bold" x-text="age.range"></span>
                         </div>
-                        <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
-                            <div 
-                                class="bg-gradient-to-r from-cipetir-green to-cipetir-emerald h-3.5 rounded-full transition-all duration-500"
-                                :style="'width: ' + ((age.count / maxAgeCount) * 100) + '%'"
-                            ></div>
+                        <div class="shrink-0 flex flex-col items-center gap-1.5">
+                            <img :src="age.icon" :alt="age.label" class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-xl">
+                            <span class="text-xs font-bold text-gray-500" x-text="agePct(age.count)"></span>
                         </div>
                     </div>
                 </template>
