@@ -78,21 +78,22 @@
                     
                     <!-- Dropdown Profil (pages & structures) -->
                     <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
-                        <button class="flex items-center gap-1 hover:text-cipetir-goldLight py-2 transition">
+                        <button class="flex items-center gap-1 py-2 {{ request()->routeIs('pages.*') ? 'text-cipetir-goldLight' : 'hover:text-cipetir-goldLight transition' }}">
                             <span>Profil Desa</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
-                        <div x-show="open" x-cloak x-transition class="absolute left-0 mt-0 w-52 bg-white text-cipetir-dark rounded-xl shadow-xl py-2 border border-gray-100">
-                            <a href="#" class="block px-4 py-2 hover:bg-emerald-50 hover:text-cipetir-emerald">Sejarah & Visi Misi</a>
-                            <a href="#" class="block px-4 py-2 hover:bg-emerald-50 hover:text-cipetir-emerald">Struktur Perangkat Desa</a>
-                            <a href="#" class="block px-4 py-2 hover:bg-emerald-50 hover:text-cipetir-emerald">Lembaga Desa (BPD/LPM)</a>
+                        <div x-show="open" x-cloak x-transition class="absolute left-0 mt-0 w-56 bg-white text-cipetir-dark rounded-xl shadow-xl py-2 border border-gray-100">
+                            <a href="{{ route('pages.profile') }}" class="block px-4 py-2 hover:bg-emerald-50 hover:text-cipetir-emerald">Sejarah, Visi & Kabar</a>
+                            <a href="{{ route('pages.structures') }}" class="block px-4 py-2 hover:bg-emerald-50 hover:text-cipetir-emerald">Struktur & Lembaga Desa</a>
                         </div>
                     </div>
 
                     <a href="{{ route('services.index') }}" class="{{ request()->routeIs('services.*') ? 'text-cipetir-goldLight' : 'hover:text-cipetir-goldLight transition' }}">
                         Layanan Publik
                     </a>
-                    <a href="{{ route('home') }}#potensi" class="hover:text-cipetir-goldLight transition">Potensi Desa</a>
+                    <a href="{{ route('potentials.index') }}" class="{{ request()->routeIs('potentials.*') ? 'text-cipetir-goldLight' : 'hover:text-cipetir-goldLight transition' }}">
+                        Potensi Desa
+                    </a>
 
                     <!-- Dropdown Transparansi (apbdes & stats) -->
                     <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
@@ -106,7 +107,9 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('home') }}#galeri" class="hover:text-cipetir-goldLight transition">Galeri</a>
+                    <a href="{{ route('galleries.index') }}" class="{{ request()->routeIs('galleries.*') ? 'text-cipetir-goldLight' : 'hover:text-cipetir-goldLight transition' }}">
+                        Galeri
+                    </a>
                 </nav>
 
                 <!-- CTA Button -->
@@ -129,11 +132,13 @@
         <!-- Mobile Menu -->
         <div x-show="mobileOpen" x-cloak class="lg:hidden bg-cipetir-dark border-t border-gray-800 px-4 pt-3 pb-5 space-y-2 text-sm font-medium">
             <a href="{{ route('home') }}" class="block py-2 {{ request()->routeIs('home') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Beranda</a>
-            <a href="#" class="block py-2 text-gray-200 hover:text-cipetir-gold">Profil & Kelembagaan</a>
+            <a href="{{ route('pages.profile') }}" class="block py-2 {{ request()->routeIs('pages.profile') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Profil & Kabar Desa</a>
+            <a href="{{ route('pages.structures') }}" class="block py-2 {{ request()->routeIs('pages.structures') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Struktur & Kelembagaan</a>
             <a href="{{ route('services.index') }}" class="block py-2 {{ request()->routeIs('services.*') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Layanan Publik</a>
-            <a href="{{ route('home') }}#potensi" class="block py-2 text-gray-200 hover:text-cipetir-gold">Potensi Desa</a>
+            <a href="{{ route('potentials.index') }}" class="block py-2 {{ request()->routeIs('potentials.*') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Potensi Desa</a>
             <a href="{{ route('transparency.apbdes') }}" class="block py-2 {{ request()->routeIs('transparency.apbdes') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Transparansi APBDes</a>
             <a href="{{ route('transparency.stats') }}" class="block py-2 {{ request()->routeIs('transparency.stats') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Statistik Kependudukan</a>
+            <a href="{{ route('galleries.index') }}" class="block py-2 {{ request()->routeIs('galleries.*') ? 'text-cipetir-gold' : 'text-gray-200 hover:text-cipetir-gold' }}">Galeri</a>
             <a href="{{ route('complaints.index') }}" class="block mt-3 text-center bg-cipetir-gold text-cipetir-dark font-bold py-2.5 rounded-lg">Buat Pengaduan Warga</a>
         </div>
     </header>
@@ -166,9 +171,10 @@
             <div>
                 <h4 class="text-white font-bold mb-4 border-l-4 border-cipetir-gold pl-3">Tautan Cepat</h4>
                 <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="{{ route('pages.structures') }}" class="hover:text-cipetir-gold transition">Struktur Pemerintahan & BPD</a></li>
                     <li><a href="{{ route('services.index') }}" class="hover:text-cipetir-gold transition">Persyaratan Administrasi Surat</a></li>
                     <li><a href="{{ route('transparency.apbdes') }}" class="hover:text-cipetir-gold transition">Realisasi APBDes Tahun Berjalan</a></li>
-                    <li><a href="{{ route('transparency.stats') }}" class="hover:text-cipetir-gold transition">Data Demografi & Statistik Desa</a></li>
+                    <li><a href="{{ route('potentials.index') }}" class="hover:text-cipetir-gold transition">Katalog UMKM & Wisata Desa</a></li>
                     <li><a href="{{ route('complaints.index') }}" class="hover:text-cipetir-gold transition">Layanan Pengaduan Masyarakat</a></li>
                 </ul>
             </div>
