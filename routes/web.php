@@ -11,3 +11,4 @@ Route::view('/apbdes', 'transparency.apbdes')->name('transparency.apbdes');
 Route::view('/statistik', 'transparency.stats')->name('transparency.stats');
 Route::view('/galeri', 'galleries.index')->name('galleries.index');
 Route::view('/pengaduan', 'complaints.index')->name('complaints.index');
+Route::view('/admin', 'auth.login')->name('login');

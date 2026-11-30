@@ -1,10 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Transparansi APBDes - Desa Cipetir Kabupaten Sukabumi')
+@section('title', 'Transparansi APBDes - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
 @php
-    // Dummy data disesuaikan dengan tabel 'finances' dan relasi 'justifications' pada ERD
     $finances = [
         '2026' => [
             'year' => 2026,
@@ -35,7 +34,7 @@
                     'amount' => 360000000,
                     'progress_pct' => 75,
                     'photo_url' => 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80',
-                    'info' => 'Penyaluran bantuan triwulan I-III kepada 100 Keluarga Penerima Manfaat (KPM) serta pengadaan bibit hortikultura.'
+                    'info' => 'Penyaluran bantuan kepada 100 Keluarga Penerima Manfaat (KPM) serta pengadaan bibit hortikultura.'
                 ],
                 [
                     'id' => 4,
@@ -47,11 +46,11 @@
                 ],
                 [
                     'id' => 5,
-                    'title' => 'Digitalisasi Pelayanan Desa & Pemeliharaan Sistem Informasi',
+                    'title' => 'Digitalisasi Pelayanan Desa & Pengembangan Portal Informasi Publik',
                     'amount' => 180000000,
                     'progress_pct' => 90,
                     'photo_url' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
-                    'info' => 'Pengadaan perangkat komputer pelayanan terpadu, jaringan internet kantor desa, dan pengembangan portal informasi publik.'
+                    'info' => 'Pengadaan perangkat pelayanan terpadu, jaringan internet kantor desa, dan sistem informasi pelayanan publik.'
                 ],
             ]
         ],
@@ -64,7 +63,7 @@
             'justifications' => [
                 [
                     'id' => 6,
-                    'title' => 'Pembangunan Tembok Penahan Tanah (TPT) Area Rawan Longsor',
+                    'title' => 'Pembangunan Tembok Penahan Tanah (TPT) Area Rawan Longsor RW 04',
                     'amount' => 510000000,
                     'progress_pct' => 100,
                     'photo_url' => 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
@@ -98,30 +97,33 @@
     get current() {
         return this.finances[this.selectedYear];
     },
-    get remainingBalance() {
+    get silpa() {
         return (this.current.start_bal + this.current.income) - this.current.expense;
     },
-    get realizationPct() {
-        const totalAvailable = this.current.start_bal + this.current.income;
-        return ((this.current.expense / totalAvailable) * 100).toFixed(1);
+    get absorptionPct() {
+        return ((this.current.expense / this.current.income) * 100).toFixed(1);
     },
     formatRupiah(angka) {
         return 'Rp ' + new Intl.NumberFormat('id-ID').format(angka);
     }
 }">
     <!-- Header Banner -->
-    <section class="bg-cipetir-green text-white py-14 border-b-4 border-cipetir-gold">
+    <section class="bg-gradient-to-br from-cipetir-green via-cipetir-green to-cipetir-dark text-white py-12 border-b-4 border-cipetir-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-cipetir-goldLight">Akuntabilitas & Keterbukaan Informasi</span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">Transparansi APBDes</h1>
-                <p class="text-emerald-100 max-w-2xl text-sm sm:text-base">
-                    Laporan pengelolaan Anggaran Pendapatan dan Belanja Desa (APBDes) beserta rincian justifikasi dan bukti fisik realisasi pembangunan Desa Cipetir.
+                <div class="flex items-center gap-2 text-xs text-emerald-200 mb-3">
+                    <a href="{{ route('home') }}" class="hover:text-cipetir-gold">Beranda</a>
+                    <span>/</span>
+                    <span class="text-cipetir-goldLight font-bold">Transparansi APBDes</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Transparansi Keuangan & APBDes</h1>
+                <p class="text-sm sm:text-base text-emerald-100 max-w-2xl mt-2">
+                    Keterbukaan pengelolaan Anggaran Pendapatan dan Belanja Desa beserta rincian justifikasi dan dokumentasi fisik kegiatan pembangunan Desa Cipetir.
                 </p>
             </div>
 
             <!-- Filter Tahun Anggaran -->
-            <div class="flex items-center gap-2 bg-cipetir-dark/60 p-1.5 rounded-xl border border-emerald-700/60 self-start">
+            <div class="flex items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-emerald-700/60 self-start">
                 <template x-for="year in Object.keys(finances).reverse()" :key="year">
                     <button 
                         @click="selectedYear = year"
@@ -134,96 +136,102 @@
         </div>
     </section>
 
-    <!-- Ringkasan Anggaran (Tabel: finances) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-gray-100">
-                <div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-cipetir-green" x-text="current.type"></span>
-                    <h2 class="text-lg font-extrabold text-cipetir-dark mt-2">Ikhtisar Keuangan Desa</h2>
+    <!-- 3 Kolom Utama APBDes + Banner SiLPA (Selaras dengan Beranda) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Pendapatan -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-cipetir-green dark:text-cipetir-gold">Pendapatan</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-cipetir-green text-xs font-extrabold">100%</span>
                 </div>
-                <div class="text-right">
-                    <span class="text-xs text-gray-500 block">Tingkat Serapan Belanja</span>
-                    <span class="text-xl font-extrabold text-cipetir-emerald" x-text="realizationPct + '%'"></span>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm" x-text="formatRupiah(current.income)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-cipetir-emerald" x-text="formatRupiah(current.income)"></strong></div>
+                </div>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-emerald h-2.5 rounded-full" style="width: 100%"></div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- Saldo Awal -->
-                <div class="p-5 rounded-xl bg-gray-50 border border-gray-200">
-                    <p class="text-xs font-bold text-gray-500 uppercase">Saldo Awal (SiLPA Lalu)</p>
-                    <p class="text-lg sm:text-xl font-extrabold text-cipetir-dark mt-2" x-text="formatRupiah(current.start_bal)"></p>
+            <!-- Belanja -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-amber-600 dark:text-cipetir-gold">Belanja</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold" x-text="absorptionPct + '%'"></span>
                 </div>
-
-                <!-- Pendapatan -->
-                <div class="p-5 rounded-xl bg-emerald-50/80 border border-emerald-200">
-                    <p class="text-xs font-bold text-cipetir-green uppercase">Total Pendapatan Desa</p>
-                    <p class="text-lg sm:text-xl font-extrabold text-cipetir-green mt-2" x-text="formatRupiah(current.income)"></p>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm" x-text="formatRupiah(current.income)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-amber-600" x-text="formatRupiah(current.expense)"></strong></div>
                 </div>
-
-                <!-- Belanja -->
-                <div class="p-5 rounded-xl bg-amber-50/80 border border-amber-200">
-                    <p class="text-xs font-bold text-amber-800 uppercase">Realisasi Belanja Desa</p>
-                    <p class="text-lg sm:text-xl font-extrabold text-amber-700 mt-2" x-text="formatRupiah(current.expense)"></p>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-gold h-2.5 rounded-full" :style="'width: ' + absorptionPct + '%'"></div>
                 </div>
+            </div>
 
-                <!-- Sisa Anggaran -->
-                <div class="p-5 rounded-xl bg-cipetir-dark text-white border border-gray-800">
-                    <p class="text-xs font-bold text-cipetir-gold uppercase">Sisa Anggaran Berjalan</p>
-                    <p class="text-lg sm:text-xl font-extrabold text-white mt-2" x-text="formatRupiah(remainingBalance)"></p>
+            <!-- Pembiayaan / Saldo Awal -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-cipetir-dark dark:text-white">Pembiayaan</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-extrabold">SiLPA Awal</span>
+                </div>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Saldo Awal Tahun:</span><strong class="text-sm" x-text="formatRupiah(current.start_bal)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Status Dokumen:</span><strong class="text-sm text-cipetir-emerald" x-text="current.type"></strong></div>
+                </div>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-dark dark:bg-cipetir-goldLight h-2.5 rounded-full" style="width: 100%"></div>
                 </div>
             </div>
         </div>
+
+        <!-- Banner SiLPA -->
+        <div class="bg-cipetir-dark text-white rounded-2xl p-5 border-2 border-cipetir-gold flex flex-wrap items-center justify-between gap-4 shadow-md">
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-cipetir-goldLight" x-text="'SiLPA (Sisa Lebih Perhitungan Anggaran) TA ' + current.year"></span>
+            <span class="text-xl sm:text-2xl font-black text-white" x-text="formatRupiah(silpa)"></span>
+        </div>
     </section>
 
-    <!-- Rincian Justifikasi & Realisasi Kegiatan (Tabel: justifications) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="mb-8">
-            <span class="text-xs font-bold uppercase tracking-wider text-cipetir-emerald">Pertanggungjawaban Kegiatan</span>
-            <h2 class="text-2xl font-extrabold text-cipetir-dark mt-1">Rincian Realisasi & Bukti Fisik</h2>
+    <!-- Daftar Justifikasi & Bukti Fisik -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Pertanggungjawaban Kegiatan</span>
+            <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Rincian Realisasi & Bukti Fisik</h2>
         </div>
 
         <div class="space-y-4">
             <template x-for="item in current.justifications" :key="item.id">
-                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-cipetir-emerald transition">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:border-cipetir-gold transition">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <div class="flex flex-wrap items-center gap-2.5 mb-2">
                                 <span 
                                     :class="item.progress_pct === 100 ? 'bg-emerald-100 text-cipetir-green' : 'bg-amber-100 text-amber-800'"
                                     class="px-2.5 py-1 rounded-md text-xs font-extrabold"
                                     x-text="item.progress_pct === 100 ? 'Selesai 100%' : 'Progres ' + item.progress_pct + '%'"
                                 ></span>
-                                <span class="text-sm font-extrabold text-cipetir-dark" x-text="formatRupiah(item.amount)"></span>
+                                <span class="text-sm font-black text-cipetir-dark dark:text-cipetir-gold" x-text="formatRupiah(item.amount)"></span>
                             </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-cipetir-dark dark:text-white mb-1" x-text="item.title"></h3>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed" x-text="item.info"></p>
 
-                            <h3 class="text-lg font-bold text-cipetir-dark mb-1.5" x-text="item.title"></h3>
-                            <p class="text-sm text-gray-600 leading-relaxed" x-text="item.info"></p>
-
-                            <!-- Progress Bar -->
                             <div class="mt-4 max-w-md">
-                                <div class="flex justify-between text-[11px] font-bold text-gray-500 mb-1">
-                                    <span>Realisasi Fisik & Keuangan</span>
-                                    <span x-text="item.progress_pct + '%'"></span>
-                                </div>
-                                <div class="w-full bg-gray-100 rounded-full h-2.5">
+                                <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
                                     <div 
                                         :class="item.progress_pct === 100 ? 'bg-cipetir-emerald' : 'bg-cipetir-gold'"
-                                        class="h-2.5 rounded-full transition-all duration-500" 
+                                        class="h-2.5 rounded-full" 
                                         :style="'width: ' + item.progress_pct + '%'"
                                     ></div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Tombol Lihat Bukti Foto -->
                         <div class="shrink-0">
                             <button 
                                 @click="activeProof = item"
-                                class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-cipetir-dark hover:bg-cipetir-green text-white text-xs font-bold px-5 py-3 rounded-xl transition"
+                                class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-cipetir-green hover:bg-cipetir-emerald text-white text-xs font-extrabold px-5 py-3 rounded-xl transition"
                             >
-                                <svg class="w-4 h-4 text-cipetir-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                Lihat Bukti Foto
+                                <span>Lihat Bukti Foto</span>
                             </button>
                         </div>
                     </div>
@@ -232,24 +240,24 @@
         </div>
     </section>
 
-    <!-- Modal Preview Bukti Realisasi -->
+    <!-- Modal Preview Foto Bukti -->
     <div x-show="activeProof" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div @click.away="activeProof = null" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-cipetir-gold">
+        <div @click.away="activeProof = null" class="bg-white dark:bg-gray-900 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-cipetir-gold">
             <template x-if="activeProof">
                 <div>
                     <div class="relative h-64 sm:h-80 bg-gray-900">
                         <img :src="activeProof.photo_url" :alt="activeProof.title" class="w-full h-full object-cover">
-                        <button @click="activeProof = null" class="absolute top-4 right-4 bg-black/70 text-white p-2 rounded-full hover:bg-black">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <button @click="activeProof = null" class="absolute top-4 right-4 bg-black/70 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cipetir-gold hover:text-cipetir-dark">
+                            Tutup &times;
                         </button>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-cipetir-green" x-text="'Progres: ' + activeProof.progress_pct + '%'"></span>
-                            <span class="text-sm font-extrabold text-cipetir-dark" x-text="formatRupiah(activeProof.amount)"></span>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green" x-text="'Progres: ' + activeProof.progress_pct + '%'"></span>
+                            <span class="text-sm font-black text-cipetir-dark dark:text-cipetir-gold" x-text="formatRupiah(activeProof.amount)"></span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-cipetir-dark mb-2" x-text="activeProof.title"></h3>
-                        <p class="text-sm text-gray-600 leading-relaxed" x-text="activeProof.info"></p>
+                        <h3 class="text-lg font-extrabold text-cipetir-dark dark:text-white mb-2" x-text="activeProof.title"></h3>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed" x-text="activeProof.info"></p>
                     </div>
                 </div>
             </template>

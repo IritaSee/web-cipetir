@@ -1,10 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Statistik Kependudukan - Desa Cipetir Kabupaten Sukabumi')
+@section('title', 'Statistik & Sensus Penduduk - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
 @php
-    // Dummy data disesuaikan dengan kolom tabel 'stats' pada ERD
     $statsData = [
         '2026' => [
             'year' => 2026,
@@ -61,18 +60,22 @@
     }
 }">
     <!-- Header Banner -->
-    <section class="bg-cipetir-dark text-white py-14 border-b-4 border-cipetir-gold">
+    <section class="bg-gradient-to-br from-cipetir-dark via-cipetir-green to-cipetir-dark text-white py-12 border-b-4 border-cipetir-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-cipetir-gold">Data Monografi & Demografi</span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">Statistik Kependudukan Desa</h1>
-                <p class="text-gray-300 max-w-2xl text-sm sm:text-base">
+                <div class="flex items-center gap-2 text-xs text-emerald-200 mb-3">
+                    <a href="{{ route('home') }}" class="hover:text-cipetir-gold">Beranda</a>
+                    <span>/</span>
+                    <span class="text-cipetir-goldLight font-bold">Sensus & Statistik</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Statistik & Sensus Penduduk</h1>
+                <p class="text-sm sm:text-base text-emerald-100 max-w-2xl mt-2">
                     Rekapitulasi data jumlah penduduk, kepala keluarga, rasio jenis kelamin, dan struktur kelompok usia masyarakat Desa Cipetir.
                 </p>
             </div>
 
-            <!-- Pilihan Tahun Data -->
-            <div class="flex items-center gap-2 bg-gray-900 p-1.5 rounded-xl border border-gray-800 self-start">
+            <!-- Pilihan Tahun -->
+            <div class="flex items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-gray-700 self-start">
                 <template x-for="year in Object.keys(statsData).reverse()" :key="year">
                     <button 
                         @click="selectedYear = year"
@@ -85,44 +88,43 @@
         </div>
     </section>
 
-    <!-- 4 Kartu Ringkasan Populasi -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-green">
-                <p class="text-xs font-bold text-gray-500 uppercase">Total Penduduk</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_population)"></p>
-                <span class="text-xs text-cipetir-emerald font-semibold mt-1 block">Jiwa Terdaftar</span>
+    <!-- 6 Kartu Ringkasan Populasi (Selaras dengan Beranda) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
+                <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(current.male_population)"></p>
+                <span class="text-xs font-bold text-gray-500">Laki-laki</span>
             </div>
-
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-gold">
-                <p class="text-xs font-bold text-gray-500 uppercase">Kepala Keluarga</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.total_kk)"></p>
-                <span class="text-xs text-amber-700 font-semibold mt-1 block">Kartu Keluarga (KK)</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
+                <p class="text-2xl font-black text-amber-600" x-text="formatNumber(current.female_population)"></p>
+                <span class="text-xs font-bold text-gray-500">Perempuan</span>
             </div>
-
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cipetir-emerald">
-                <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Laki-Laki</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.male_population)"></p>
-                <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="malePct + '% dari Total'"></span>
+            <div class="bg-cipetir-dark text-white p-4 rounded-2xl border-2 border-cipetir-gold text-center shadow-md">
+                <p class="text-2xl font-black text-cipetir-gold" x-text="formatNumber(current.total_population)"></p>
+                <span class="text-xs font-bold text-gray-300">Total Jiwa</span>
             </div>
-
-            <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-gray-900">
-                <p class="text-xs font-bold text-gray-500 uppercase">Penduduk Perempuan</p>
-                <p class="text-3xl font-extrabold text-cipetir-dark mt-2" x-text="formatNumber(current.female_population)"></p>
-                <span class="text-xs text-gray-500 font-semibold mt-1 block" x-text="femalePct + '% dari Total'"></span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
+                <p class="text-2xl font-black text-cipetir-dark dark:text-white" x-text="formatNumber(current.total_kk)"></p>
+                <span class="text-xs font-bold text-gray-500">Kepala Keluarga</span>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
+                <p class="text-2xl font-black text-cipetir-dark dark:text-white">4</p>
+                <span class="text-xs font-bold text-gray-500">Kedusunan</span>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
+                <p class="text-2xl font-black text-cipetir-emerald">16</p>
+                <span class="text-xs font-bold text-gray-500">Rukun Tetangga</span>
             </div>
         </div>
     </section>
 
-    <!-- Visualisasi Perbandingan Gender & Kelompok Umur -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-        
-        <!-- Rasio Jenis Kelamin -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-            <h2 class="text-lg font-extrabold text-cipetir-dark mb-1">Komposisi Berdasarkan Jenis Kelamin</h2>
-            <p class="text-xs text-gray-500 mb-6">Perbandingan populasi laki-laki dan perempuan Desa Cipetir.</p>
+    <!-- Rasio Gender & Distribusi Kelompok Usia -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+            <h2 class="text-lg font-extrabold text-cipetir-dark dark:text-white mb-1">Komposisi Berdasarkan Jenis Kelamin</h2>
+            <p class="text-xs text-gray-500 mb-5">Perbandingan populasi laki-laki dan perempuan Desa Cipetir.</p>
 
-            <div class="w-full h-8 rounded-xl overflow-hidden flex font-bold text-xs shadow-inner">
+            <div class="w-full h-9 rounded-xl overflow-hidden flex font-extrabold text-xs shadow-inner">
                 <div 
                     class="bg-cipetir-green text-white flex items-center justify-center transition-all duration-500"
                     :style="'width: ' + malePct + '%'"
@@ -136,29 +138,28 @@
             </div>
         </div>
 
-        <!-- Distribusi Kelompok Umur -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-gray-100">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-gray-100 dark:border-gray-700">
                 <div>
-                    <h2 class="text-lg font-extrabold text-cipetir-dark">Distribusi Kelompok Usia</h2>
-                    <p class="text-xs text-gray-500">Pemetaan demografi usia produktif, pelajar, balita, dan lansia.</p>
+                    <h2 class="text-lg font-extrabold text-cipetir-dark dark:text-white">Distribusi Kelompok Usia</h2>
+                    <p class="text-xs text-gray-500">Pemetaan demografi balita, pelajar, usia produktif, dan lansia.</p>
                 </div>
-                <span class="text-xs font-bold text-cipetir-emerald mt-2 sm:mt-0" x-text="'Total: ' + formatNumber(current.total_population) + ' Jiwa'"></span>
+                <span class="text-xs font-extrabold text-cipetir-emerald dark:text-cipetir-gold" x-text="'Total: ' + formatNumber(current.total_population) + ' Jiwa'"></span>
             </div>
 
             <div class="space-y-5">
                 <template x-for="(age, index) in current.ages" :key="index">
                     <div>
                         <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
-                            <span class="text-cipetir-dark" x-text="age.label"></span>
-                            <span class="text-gray-600">
-                                <strong class="text-cipetir-green" x-text="formatNumber(age.count) + ' Jiwa'"></strong>
+                            <span class="text-cipetir-dark dark:text-gray-200" x-text="age.label"></span>
+                            <span>
+                                <strong class="text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(age.count) + ' Jiwa'"></strong>
                                 <span class="text-xs text-gray-400" x-text="' (' + ((age.count / current.total_population) * 100).toFixed(1) + '%)'"></span>
                             </span>
                         </div>
-                        <div class="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden">
+                        <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-3.5 overflow-hidden">
                             <div 
-                                class="bg-gradient-to-r from-cipetir-green to-cipetir-emerald h-3.5 rounded-full transition-all duration-500"
+                                class="bg-gradient-to-r from-cipetir-green to-cipetir-gold h-3.5 rounded-full transition-all duration-500"
                                 :style="'width: ' + ((age.count / maxAgeCount) * 100) + '%'"
                             ></div>
                         </div>
@@ -166,7 +167,6 @@
                 </template>
             </div>
         </div>
-
     </section>
 </div>
 @endsection
