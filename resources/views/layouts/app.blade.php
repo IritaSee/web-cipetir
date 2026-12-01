@@ -69,10 +69,6 @@
         readingGuide: false,
         guideY: 200,
         a11yOpen: false,
-        surveyOpen: false,
-        surveyRating: '',
-        surveyNote: '',
-        surveySent: false,
         clockText: '',
         initApp() {
             const updateClock = () => {
@@ -110,9 +106,9 @@
                 <span class="hidden md:inline text-gray-300">Kec. Kadudampit, Kab. Sukabumi, Jawa Barat</span>
             </div>
             <div class="flex items-center gap-3">
-                <button @click="surveyOpen = true" class="text-gray-300 hover:text-cipetir-gold transition hidden sm:inline">
-                    Bagaimana pelayanan kami? <strong class="text-cipetir-gold underline">Survey Kepuasan</strong>
-                </button>
+                <a href="{{ route('complaints.index') }}#lacak-tiket" class="text-gray-300 hover:text-cipetir-gold transition hidden sm:inline">
+                    Lacak Tiket Pengaduan
+                </a>
                 <a href="/admin" class="bg-cipetir-gold hover:bg-cipetir-goldLight text-cipetir-dark font-extrabold px-3 py-1 rounded text-[11px] tracking-wide transition">
                     LOGIN PORTAL
                 </a>
@@ -205,7 +201,7 @@
         @yield('content')
     </main>
 
-    <!-- FOOTER (Persis Referensi: 4 Kolom + Statistik Pengunjung + Bottom Bar) -->
+    <!-- FOOTER (4 Kolom + Statistik Pengunjung + Bottom Bar) -->
     <footer class="bg-cipetir-dark text-gray-300 border-t-4 border-cipetir-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Identitas -->
@@ -295,22 +291,9 @@
         </div>
     </footer>
 
-    <!-- FLOATING WIDGETS: Survey Kepuasan, Difabel Tools & WA/Email -->
-    <div class="fixed bottom-4 left-4 z-50">
-        <button 
-            @click="surveyOpen = true"
-            class="bg-cipetir-green hover:bg-cipetir-emerald text-white border-2 border-cipetir-gold px-3.5 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 transition"
-        >
-            <span class="text-base">😊</span>
-            <div class="text-left leading-tight">
-                <span class="block text-[10px] text-emerald-200">Bagaimana pelayanan kami?</span>
-                <span class="block text-cipetir-goldLight font-extrabold">Survey Kepuasan</span>
-            </div>
-        </button>
-    </div>
-
+    <!-- FLOATING WIDGETS: Difabel Tools & Chat WA -->
     <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5">
-        <!-- Panel Difabel Tools (Sama Persis Referensi) -->
+        <!-- Panel Difabel Tools -->
         <div x-show="a11yOpen" x-cloak x-transition class="bg-white dark:bg-gray-900 text-cipetir-dark dark:text-white rounded-2xl shadow-2xl border-2 border-cipetir-gold p-4 w-64 space-y-2 text-xs">
             <div class="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
                 <span class="font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase">Difabel Tools</span>
@@ -345,38 +328,6 @@
             <a href="https://wa.me/6281234567890" target="_blank" title="Hubungi Kami via WA" class="bg-cipetir-emerald hover:bg-green-600 text-white px-3.5 py-2.5 rounded-full shadow-lg border-2 border-white text-xs font-extrabold transition">
                 Chat WA
             </a>
-        </div>
-    </div>
-
-    <!-- MODAL SURVEY KEPUASAN MASYARAKAT -->
-    <div x-show="surveyOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div @click.away="surveyOpen = false" class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-cipetir-gold">
-            <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800">
-                <h3 class="text-base font-extrabold text-cipetir-dark dark:text-white">Indeks Kepuasan Masyarakat</h3>
-                <button @click="surveyOpen = false" class="text-gray-400 hover:text-cipetir-dark text-lg font-bold">&times;</button>
-            </div>
-            <template x-if="!surveySent">
-                <div class="mt-4 space-y-4">
-                    <p class="text-xs text-gray-600 dark:text-gray-300">Bagaimana penilaian Anda terhadap kualitas pelayanan informasi & administrasi Pemerintah Desa Cipetir?</p>
-                    <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
-                        <button @click="surveyRating = 'Sangat Puas'" :class="surveyRating === 'Sangat Puas' ? 'bg-cipetir-green text-white border-cipetir-gold' : 'bg-gray-50 dark:bg-gray-800'" class="p-3 rounded-xl border text-center transition">😍 Sangat Puas</button>
-                        <button @click="surveyRating = 'Puas'" :class="surveyRating === 'Puas' ? 'bg-cipetir-green text-white border-cipetir-gold' : 'bg-gray-50 dark:bg-gray-800'" class="p-3 rounded-xl border text-center transition">🙂 Puas</button>
-                        <button @click="surveyRating = 'Cukup'" :class="surveyRating === 'Cukup' ? 'bg-cipetir-green text-white border-cipetir-gold' : 'bg-gray-50 dark:bg-gray-800'" class="p-3 rounded-xl border text-center transition">😐 Cukup</button>
-                        <button @click="surveyRating = 'Kurang'" :class="surveyRating === 'Kurang' ? 'bg-cipetir-green text-white border-cipetir-gold' : 'bg-gray-50 dark:bg-gray-800'" class="p-3 rounded-xl border text-center transition">🙁 Kurang</button>
-                    </div>
-                    <textarea x-model="surveyNote" rows="2" placeholder="Saran atau masukan singkat (opsional)..." class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 dark:bg-gray-800 text-xs outline-none"></textarea>
-                    <button @click="if(surveyRating) surveySent = true" class="w-full bg-cipetir-gold hover:bg-cipetir-goldLight text-cipetir-dark font-extrabold text-xs py-3 rounded-xl transition">
-                        Kirim Penilaian
-                    </button>
-                </div>
-            </template>
-            <template x-if="surveySent">
-                <div class="py-6 text-center space-y-2">
-                    <span class="text-3xl">✅</span>
-                    <p class="text-sm font-extrabold text-cipetir-green dark:text-cipetir-gold">Terima Kasih Atas Penilaian Anda!</p>
-                    <p class="text-xs text-gray-500">Masukan warga sangat berarti bagi peningkatan mutu layanan Desa Cipetir.</p>
-                </div>
-            </template>
         </div>
     </div>
 

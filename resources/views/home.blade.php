@@ -4,15 +4,13 @@
 
 @section('content')
 <div x-data="{
-    // Live Cuaca & BMKG Gempa dengan Fallback otomatis
-    weather: { temp: '24°C', desc: 'Berawan Cerah', wind: '6 km/jam' },
-    quake: {
-        mag: 'M4.6',
-        wilayah: 'Pusat gempa berada di laut 78 km Barat Daya Kab. Sukabumi',
-        waktu: '30 Nov 2026 · 08:15:00 WIB',
-        kedalaman: '24 km',
-        jarak: '±82 km dari Desa Cipetir'
-    },
+    nowTime: '00:00:00',
+    nowDate: 'Memuat tanggal...',
+    nextPrayerName: 'Subuh',
+    nextPrayerTime: '04:12',
+    countdownText: 'Menghitung...',
+    countdownShort: '--:--:--',
+    upcomingList: [],
     shalat: {
         Imsak: '04:02', Terbit: '05:25', Subuh: '04:12', Dhuha: '05:49',
         Dzuhur: '11:46', Ashar: '15:11', Maghrib: '17:58', Isya: '19:12'
@@ -20,87 +18,165 @@
     selectedAparatur: null,
     insightTab: 'ringkasan',
     trendRange: '2 Bln',
-    async fetchLiveWidgets() {
-        try {
-            const wRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.855&longitude=106.915&current_weather=true');
-            if (wRes.ok) {
-                const wData = await wRes.json();
-                this.weather.temp = Math.round(wData.current_weather.temperature) + '°C';
-                this.weather.wind = Math.round(wData.current_weather.windspeed) + ' km/jam';
+    pad(n) {
+        return String(n).padStart(2, '0');
+    },
+    cleanTime(t) {
+        return String(t).replace(/[^0-9:]/g, '').slice(0, 5);
+    },
+    updateClockAndPrayer() {
+        const now = new Date();
+        this.nowTime = `${this.pad(now.getHours())}:${this.pad(now.getMinutes())}:${this.pad(now.getSeconds())}`;
+        this.nowDate = now.toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const prayers = [
+            { name: 'Subuh', time: this.shalat.Subuh },
+            { name: 'Dzuhur', time: this.shalat.Dzuhur },
+            { name: 'Ashar', time: this.shalat.Ashar },
+            { name: 'Maghrib', time: this.shalat.Maghrib },
+            { name: 'Isya', time: this.shalat.Isya }
+        ];
+
+        let next = null;
+        let diffSec = 0;
+
+        for (const p of prayers) {
+            const [h, m] = p.time.split(':').map(Number);
+            const pSec = h * 3600 + m * 60;
+            if (pSec > nowSec) {
+                next = p;
+                diffSec = pSec - nowSec;
+                break;
             }
-        } catch (e) {}
-        try {
-            const qRes = await fetch('https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json');
-            if (qRes.ok) {
-                const qData = await qRes.json();
-                const g = qData.Infogempa.gempa;
-                this.quake = {
-                    mag: 'M' + g.Magnitude,
-                    wilayah: g.Wilayah,
-                    waktu: g.Tanggal + ' · ' + g.Jam,
-                    kedalaman: g.Kedalaman,
-                    jarak: g.Dirasakan || 'Data Real-time BMKG'
-                };
-            }
-        } catch (e) {}
+        }
+
+        if (!next) {
+            next = { name: 'Subuh (Besok)', time: this.shalat.Subuh };
+            const [sh, sm] = this.shalat.Subuh.split(':').map(Number);
+            diffSec = (86400 - nowSec) + (sh * 3600 + sm * 60);
+        }
+
+        this.nextPrayerName = next.name;
+        this.nextPrayerTime = next.time;
+
+        const hrs = Math.floor(diffSec / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+
+        this.countdownShort = `${this.pad(hrs)}:${this.pad(mins)}:${this.pad(secs)}`;
+        this.countdownText = hrs > 0
+            ? `${hrs} jam ${mins} menit ${this.pad(secs)} detik lagi`
+            : `${mins} menit ${this.pad(secs)} detik lagi`;
+
+        this.upcomingList = prayers.map(p => {
+            const [h, m] = p.time.split(':').map(Number);
+            const pSec = h * 3600 + m * 60;
+            const rem = pSec > nowSec ? pSec - nowSec : null;
+            const rH = rem !== null ? Math.floor(rem / 3600) : 0;
+            const rM = rem !== null ? Math.floor((rem % 3600) / 60) : 0;
+            return {
+                name: p.name,
+                time: p.time,
+                isNext: next.name.startsWith(p.name),
+                passed: rem === null,
+                remLabel: rem !== null ? (rH > 0 ? `${rH}j ${rM}m lagi` : `${rM}m lagi`) : 'Selesai'
+            };
+        });
+    },
+    async initWidgets() {
+        this.updateClockAndPrayer();
+        setInterval(() => this.updateClockAndPrayer(), 1000);
+
         try {
             const sRes = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Sukabumi&country=Indonesia&method=20');
             if (sRes.ok) {
                 const sData = await sRes.json();
                 const t = sData.data.timings;
                 this.shalat = {
-                    Imsak: t.Imsak, Terbit: t.Sunrise, Subuh: t.Fajr, Dhuha: t.Sunrise,
-                    Dzuhur: t.Dhuhr, Ashar: t.Asr, Maghrib: t.Maghrib, Isya: t.Isha
+                    Imsak: this.cleanTime(t.Imsak),
+                    Terbit: this.cleanTime(t.Sunrise),
+                    Subuh: this.cleanTime(t.Fajr),
+                    Dhuha: this.cleanTime(t.Sunrise),
+                    Dzuhur: this.cleanTime(t.Dhuhr),
+                    Ashar: this.cleanTime(t.Asr),
+                    Maghrib: this.cleanTime(t.Maghrib),
+                    Isya: this.cleanTime(t.Isha)
                 };
+                this.updateClockAndPrayer();
             }
         } catch (e) {}
     }
-}" x-init="fetchLiveWidgets()">
+}" x-init="initWidgets()">
 
-    <!-- 1. WIDGET BAR CUACA & INFO GEMPA TERKINI BMKG (Persis Atas Beranda Referensi) -->
+    <!-- 1. WIDGET BAR JAM REAL-TIME & HITUNG MUNDUR JADWAL SHALAT -->
     <section class="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 py-4">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- Kartu Cuaca Saat Ini -->
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            
+            <!-- Kartu Kiri: Jam Akurat (dengan Detik) & Tanggal (5 Kolom) -->
+            <div class="lg:col-span-5 bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-14 h-14 rounded-2xl bg-cipetir-green text-cipetir-gold flex flex-col items-center justify-center font-black shrink-0">
-                        <span class="text-lg leading-none" x-text="weather.temp"></span>
-                        <span class="text-[9px] text-emerald-200 uppercase mt-1">SUHU</span>
+                    <div class="w-16 h-16 rounded-2xl bg-cipetir-green text-cipetir-gold flex flex-col items-center justify-center font-black shrink-0 shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping mb-1"></span>
+                        <span class="text-sm leading-none tracking-wider">WIB</span>
+                        <span class="text-[8px] text-emerald-200 uppercase mt-1">LIVE</span>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase">Cuaca Saat Ini</span>
-                            <span class="text-[11px] font-bold text-gray-500">• <span x-text="weather.desc"></span></span>
+                            <span class="text-[11px] font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase tracking-wider">Waktu Saat Ini</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-50 dark:bg-gray-700 text-cipetir-emerald dark:text-emerald-300 font-bold">Desa Cipetir</span>
                         </div>
-                        <p class="text-xs font-bold text-cipetir-dark dark:text-white mt-0.5">
-                            Desa Cipetir, Kec. Kadudampit, Kab. Sukabumi, Jawa Barat
+                        <p class="text-2xl sm:text-[26px] font-black text-cipetir-dark dark:text-white tracking-tight tabular-nums leading-tight mt-0.5">
+                            <span x-text="nowTime"></span> <span class="text-xs font-extrabold text-cipetir-emerald dark:text-cipetir-gold">WIB</span>
                         </p>
-                        <p class="text-[11px] text-gray-400 mt-0.5">
-                            Angin <span x-text="weather.wind"></span> • Sumber: Open-Meteo
-                        </p>
+                        <p class="text-xs font-bold text-gray-600 dark:text-gray-300 mt-0.5" x-text="nowDate"></p>
                     </div>
                 </div>
             </div>
 
-            <!-- Kartu Info Gempa Terkini (BMKG) -->
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-14 h-14 rounded-2xl bg-cipetir-dark text-cipetir-gold border-2 border-cipetir-gold flex flex-col items-center justify-center font-black shrink-0">
-                        <span class="text-base leading-none" x-text="quake.mag"></span>
-                        <span class="text-[8px] text-gray-300 uppercase mt-1">BMKG</span>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-amber-600 dark:text-cipetir-gold uppercase">Info Gempa Terkini (BMKG)</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold" x-text="'Kedalaman ' + quake.kedalaman"></span>
+            <!-- Kartu Kanan: Jadwal Shalat & Hitung Mundur Menuju Waktu Shalat (7 Kolom) -->
+            <div class="lg:col-span-7 bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-cipetir-dark text-cipetir-gold border-2 border-cipetir-gold flex flex-col items-center justify-center font-black shrink-0">
+                            <span class="text-[8px] text-gray-300 uppercase leading-none">MENUJU</span>
+                            <span class="text-xs leading-tight mt-0.5" x-text="nextPrayerName.split(' ')[0].toUpperCase()"></span>
                         </div>
-                        <p class="text-xs font-bold text-cipetir-dark dark:text-white mt-0.5 line-clamp-1" x-text="quake.wilayah"></p>
-                        <p class="text-[11px] text-gray-400 mt-0.5">
-                            <span x-text="quake.waktu"></span> • <span x-text="quake.jarak"></span>
-                        </p>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase">Jadwal Shalat • Kab. Sukabumi</span>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cipetir-gold text-cipetir-dark font-extrabold tabular-nums" x-text="'-' + countdownShort"></span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-extrabold text-cipetir-dark dark:text-white mt-0.5">
+                                Menuju <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="nextPrayerName"></span> (<span x-text="nextPrayerTime"></span> WIB): 
+                                <span class="font-bold text-amber-700 dark:text-cipetir-goldLight tabular-nums" x-text="countdownText"></span>
+                            </p>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Strip 5 Waktu Shalat & Sisa Jam/Menit Masing-Masing -->
+                <div class="grid grid-cols-5 gap-1.5 text-center">
+                    <template x-for="item in upcomingList" :key="item.name">
+                        <div 
+                            :class="item.isNext 
+                                ? 'bg-cipetir-green text-white border-cipetir-gold ring-1 ring-cipetir-gold' 
+                                : (item.passed ? 'bg-gray-50 dark:bg-gray-900/60 text-gray-400 border-gray-100 dark:border-gray-800' : 'bg-emerald-50/60 dark:bg-gray-900 text-cipetir-dark dark:text-gray-200 border-emerald-100 dark:border-gray-700')"
+                            class="px-1.5 py-1.5 rounded-xl border transition"
+                        >
+                            <span class="block text-[10px] font-extrabold uppercase" :class="item.isNext ? 'text-cipetir-goldLight' : ''" x-text="item.name"></span>
+                            <span class="block text-xs font-black tabular-nums" x-text="item.time"></span>
+                            <span class="block text-[9px] font-bold mt-0.5 truncate" :class="item.isNext ? 'text-emerald-200' : 'text-gray-400'" x-text="item.remLabel"></span>
+                        </div>
+                    </template>
+                </div>
             </div>
+
         </div>
     </section>
 
@@ -290,78 +366,204 @@
         </div>
     </section>
 
-    <!-- 7. BERITA TERKINI & LAPORAN KEGIATAN (Persis 2 Section Berurutan di Referensi) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-        <!-- Berita Terkini -->
-        <div>
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white">Berita Terkini</h2>
-                <a href="{{ route('pages.profile') }}" class="px-4 py-2 rounded-xl bg-cipetir-green hover:bg-cipetir-emerald text-white text-xs font-bold transition">
-                    Semua Berita
-                </a>
+    <!-- 7. BERITA & LAPORAN KEGIATAN DESA (Terpadu: Card Bergambar & Tanpa Gambar) -->
+    @php
+        $kabarLaporan = [
+            [
+                'id' => 1,
+                'category' => 'Berita Desa',
+                'date' => '25 Nov 2026',
+                'location' => 'Aula Kantor Desa Cipetir',
+                'title' => 'Musrenbangdes Desa Cipetir Tetapkan Prioritas Infrastruktur Pertanian TA 2027',
+                'excerpt' => 'Pemerintah Desa bersama BPD, ketua RT/RW, dan tokoh masyarakat menyepakati peningkatan jalan usaha tani serta rehabilitasi saluran irigasi untuk mendukung produktivitas pertanian warga.',
+                'header_img' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',
+            ],
+            [
+                'id' => 2,
+                'category' => 'Laporan Kegiatan',
+                'date' => '28 Nov 2026',
+                'location' => 'RT 002 / RW 01 Kp. Babakan',
+                'title' => 'Kerja Bakti Perbaikan Gorong-Gorong & Saluran Drainase Lingkungan',
+                'excerpt' => 'Kegiatan gotong royong warga bersama Ketua RT 002/RW 01 dan perangkat kewilayahan dalam membersihkan sendimentasi lumpur serta memperbaiki dinding gorong-gorong agar aliran air hujan lancar dan tidak meluap ke jalan lingkungan kampung.',
+                'header_img' => null,
+            ],
+            [
+                'id' => 3,
+                'category' => 'Berita Desa',
+                'date' => '20 Nov 2026',
+                'location' => 'Kantor Desa Cipetir',
+                'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa',
+                'excerpt' => 'Pemanfaatan portal digital resmi Desa Cipetir mempermudah warga mengecek persyaratan administrasi kependudukan, memantau realisasi anggaran, dan melacak tiket pengaduan.',
+                'header_img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+            ],
+            [
+                'id' => 4,
+                'category' => 'Laporan Kegiatan',
+                'date' => '21 Nov 2026',
+                'location' => 'Dusun II Cipetir Wetan',
+                'title' => 'Ronda Malam & Siskamling Terpadu Bersama Karang Taruna Tunas Cipetir',
+                'excerpt' => 'Pelaksanaan patroli keamanan lingkungan rutin malam hari oleh jajaran Kepala Dusun II, pengurus RW, dan anggota Karang Taruna untuk menjaga kondusivitas wilayah serta mendata tamu wajib lapor 1x24 jam di permukiman warga.',
+                'header_img' => null,
+            ],
+            [
+                'id' => 5,
+                'category' => 'Berita Desa',
+                'date' => '15 Nov 2026',
+                'location' => 'Kedusunan Cipetir Wetan',
+                'title' => 'Panen Raya Sayuran Hortikultura Kelompok Tani Mukti di Lereng Kadudampit',
+                'excerpt' => 'Hasil panen cabai merah, tomat, dan buncis warga Desa Cipetir mengalami peningkatan kualitas setelah selesainya perbaikan saluran irigasi pertanian.',
+                'header_img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+            ],
+            [
+                'id' => 6,
+                'category' => 'Pengumuman',
+                'date' => '14 Nov 2026',
+                'location' => 'Posyandu Melati 1 - 6',
+                'title' => 'Jadwal Pelayanan Posyandu Balita & Pemeriksaan Kesehatan Lansia Rutin',
+                'excerpt' => 'Diberitahukan kepada seluruh warga Desa Cipetir agar membawa buku KIA pada pelaksanaan Posyandu bulanan yang disertai pemberian makanan tambahan (PMT) bergizi, pengukuran tumbuh kembang balita, serta cek tekanan darah gratis bagi lansia.',
+                'header_img' => null,
+            ],
+        ];
+    @endphp
+
+    <section id="kabar-laporan" x-data="{
+        activePostTab: 'Semua',
+        posts: @js($kabarLaporan),
+        get filteredPosts() {
+            if (this.activePostTab === 'Semua') return this.posts;
+            return this.posts.filter(item => item.category === this.activePostTab);
+        }
+    }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Publikasi & Dokumentasi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Berita & Laporan Kegiatan</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @php
-                    $newsList = [
-                        ['date' => '25 Nov 2026', 'title' => 'Musrenbangdes Desa Cipetir Tetapkan Prioritas Infrastruktur Pertanian TA 2027', 'desc' => 'Informasi perencanaan pembangunan desa yang melibatkan BPD, ketua RT/RW, dan tokoh masyarakat Desa Cipetir...', 'img' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80'],
-                        ['date' => '20 Nov 2026', 'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa', 'desc' => 'Perkembangan teknologi digital membuka peluang besar bagi Desa Cipetir untuk meningkatkan kecepatan layanan warga...', 'img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80'],
-                        ['date' => '15 Nov 2026', 'title' => 'Panen Raya Sayuran Hortikultura Kelompok Tani Mukti di Lereng Kadudampit', 'desc' => 'Hasil panen cabai, tomat, dan buncis warga Desa Cipetir meningkat berkat perbaikan saluran irigasi desa...', 'img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80'],
-                    ];
-                @endphp
-                @foreach($newsList as $nl)
-                <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <img src="{{ $nl['img'] }}" alt="{{ $nl['title'] }}" class="w-full h-44 object-cover">
-                        <div class="p-5">
-                            <span class="text-[11px] font-bold text-cipetir-emerald dark:text-cipetir-gold">{{ $nl['date'] }}</span>
-                            <h3 class="text-sm font-extrabold text-cipetir-dark dark:text-white mt-1 mb-2 line-clamp-2">{{ $nl['title'] }}</h3>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">{{ $nl['desc'] }}</p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5">
-                        <a href="{{ route('pages.profile') }}" class="text-xs font-extrabold text-cipetir-green dark:text-cipetir-gold hover:underline">
-                            Baca Selengkapnya &rarr;
-                        </a>
-                    </div>
-                </article>
-                @endforeach
+
+            <div class="flex flex-wrap items-center gap-2">
+                <template x-for="tab in ['Semua', 'Berita Desa', 'Laporan Kegiatan', 'Pengumuman']" :key="tab">
+                    <button 
+                        @click="activePostTab = tab"
+                        :class="activePostTab === tab 
+                            ? 'bg-cipetir-green text-white font-extrabold shadow-sm' 
+                            : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-cipetir-gold font-semibold'"
+                        class="px-3.5 py-2 rounded-xl text-xs transition"
+                        x-text="tab"
+                    ></button>
+                </template>
+                <a href="{{ route('pages.profile') }}" class="px-4 py-2 rounded-xl bg-cipetir-dark hover:bg-cipetir-green text-cipetir-gold hover:text-white text-xs font-extrabold transition">
+                    Semua &rarr;
+                </a>
             </div>
         </div>
 
-        <!-- Laporan Kegiatan (Kegiatan Kadus, RW dan RT) -->
-        <div id="laporan-kegiatan">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white">Laporan Kegiatan</h2>
-                <a href="{{ route('galleries.index') }}" class="px-4 py-2 rounded-xl bg-cipetir-dark hover:bg-cipetir-green text-white text-xs font-bold transition">
-                    Semua
-                </a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                @php
-                    $kegiatanList = [
-                        ['date' => '28 Nov 2026', 'wilayah' => 'RT 002 / RW 01 Kp. Babakan', 'judul' => 'Kerja Bakti Perbaikan Gorong-Gorong & Saluran Drainase Lingkungan'],
-                        ['date' => '21 Nov 2026', 'wilayah' => 'Dusun II Cipetir Wetan', 'judul' => 'Ronda Malam & Siskamling Terpadu Bersama Karang Taruna Tunas Cipetir'],
-                        ['date' => '14 Nov 2026', 'wilayah' => 'Tingkat Desa Cipetir', 'judul' => 'Pelatihan Pengemasan Produk Gula Aren & Keripik UMKM Warga'],
-                    ];
-                @endphp
-                @foreach($kegiatanList as $kg)
-                <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between gap-4">
-                    <div>
-                        <div class="flex items-center gap-2 text-[11px] font-bold mb-1">
-                            <span class="text-cipetir-emerald dark:text-cipetir-gold">{{ $kg['date'] }}</span>
-                            <span class="text-gray-400">•</span>
-                            <span class="text-gray-500">{{ $kg['wilayah'] }}</span>
+        <!-- Unified Grid (Otomatis memilih bentuk Card Bergambar vs Tanpa Gambar) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <template x-for="item in filteredPosts" :key="item.id">
+                <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:border-cipetir-gold hover:shadow-md transition flex flex-col justify-between h-full">
+                    
+                    <!-- VARIASI A: CARD DENGAN GAMBAR -->
+                    <template x-if="item.header_img">
+                        <div class="flex-1 flex flex-col">
+                            <div class="relative h-44 bg-gray-900 shrink-0 overflow-hidden">
+                                <img :src="item.header_img" :alt="item.title" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                                <span 
+                                    :class="item.category === 'Laporan Kegiatan' ? 'bg-cipetir-green text-white' : 'bg-cipetir-gold text-cipetir-dark'"
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-lg text-[11px] font-extrabold shadow"
+                                    x-text="item.category"
+                                ></span>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-1.5">
+                                    <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="item.date"></span>
+                                    <span>•</span>
+                                    <span class="truncate" x-text="item.location"></span>
+                                </div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-cipetir-dark dark:text-white line-clamp-2 leading-snug" x-text="item.title"></h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed mt-2" x-text="item.excerpt"></p>
+                            </div>
                         </div>
-                        <h3 class="text-xs sm:text-sm font-extrabold text-cipetir-dark dark:text-white line-clamp-2">{{ $kg['judul'] }}</h3>
+                    </template>
+
+                    <!-- VARIASI B: CARD TANPA GAMBAR (Proporsi tinggi sejajar) -->
+                    <template x-if="!item.header_img">
+                        <div class="flex-1 flex flex-col">
+                            <div class="h-1.5 w-full bg-gradient-to-r from-cipetir-green via-cipetir-emerald to-cipetir-gold shrink-0"></div>
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span 
+                                        :class="item.category === 'Laporan Kegiatan' 
+                                            ? 'bg-emerald-100 text-cipetir-green dark:bg-emerald-950 dark:text-emerald-300' 
+                                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-cipetir-gold'"
+                                        class="px-3 py-1 rounded-lg text-[11px] font-extrabold"
+                                        x-text="item.category"
+                                    ></span>
+                                    <div class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 text-cipetir-green dark:text-cipetir-gold flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-1.5">
+                                    <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="item.date"></span>
+                                    <span>•</span>
+                                    <span class="truncate" x-text="item.location"></span>
+                                </div>
+
+                                <h3 class="text-base font-extrabold text-cipetir-dark dark:text-white line-clamp-2 leading-snug" x-text="item.title"></h3>
+                                <p class="text-xs sm:text-[13px] text-gray-600 dark:text-gray-300 line-clamp-5 leading-relaxed mt-2.5" x-text="item.excerpt"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- FOOTER CARD (Seragam untuk kedua variasi) -->
+                    <div class="px-5 py-3.5 border-t border-gray-100 dark:border-gray-700/80 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/60 shrink-0">
+                        <span class="text-[11px] font-semibold text-gray-400" x-text="item.header_img ? 'Dokumentasi Foto' : 'Laporan Tertulis'"></span>
+                        <button 
+                            @click="selectedPost = item" 
+                            class="text-xs font-extrabold text-cipetir-green dark:text-cipetir-gold hover:underline inline-flex items-center gap-1"
+                        >
+                            <span x-text="item.category === 'Laporan Kegiatan' ? 'Detail Kegiatan' : 'Baca Selengkapnya'"></span>
+                            <span>&rarr;</span>
+                        </button>
                     </div>
-                    <a href="{{ route('galleries.index') }}" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-gray-700 text-cipetir-green dark:text-cipetir-gold text-xs font-extrabold hover:bg-cipetir-green hover:text-white transition">
-                        Detail
-                    </a>
-                </div>
-                @endforeach
-            </div>
+                </article>
+            </template>
         </div>
     </section>
+
+    <!-- MODAL BACA BERITA / DETAIL LAPORAN -->
+    <div x-show="selectedPost" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div @click.away="selectedPost = null" class="bg-white dark:bg-gray-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-t-4 border-cipetir-gold">
+            <template x-if="selectedPost">
+                <div>
+                    <template x-if="selectedPost.header_img">
+                        <div class="relative h-60 bg-gray-900">
+                            <img :src="selectedPost.header_img" :alt="selectedPost.title" class="w-full h-full object-cover">
+                            <button @click="selectedPost = null" class="absolute top-4 right-4 bg-black/75 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cipetir-gold hover:text-cipetir-dark">
+                                Tutup &times;
+                            </button>
+                        </div>
+                    </template>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green" x-text="selectedPost.category"></span>
+                            <template x-if="!selectedPost.header_img">
+                                <button @click="selectedPost = null" class="text-xs font-bold text-gray-400 hover:text-cipetir-dark dark:hover:text-white">
+                                    Tutup &times;
+                                </button>
+                            </template>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-cipetir-dark dark:text-white mb-2" x-text="selectedPost.title"></h3>
+                        <p class="text-xs text-gray-500 mb-5">
+                            Tanggal: <strong x-text="selectedPost.date"></strong> • Lokasi: <strong x-text="selectedPost.location"></strong>
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed" x-text="selectedPost.excerpt"></p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
 
     <!-- 8. LAYANAN MANDIRI 24/7 + LAPAK DESA + JADWAL SHALAT (Persis Urutan Referensi) -->
     <section class="bg-gray-100/90 dark:bg-gray-900 py-12 border-y border-gray-200 dark:border-gray-800">

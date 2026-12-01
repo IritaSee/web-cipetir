@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil & Berita Desa - Desa Cipetir Kab. Sukabumi')
+@section('title', 'Profil, Berita & Laporan Desa - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
 @php
@@ -9,7 +9,6 @@
             'id' => 1,
             'category' => 'Berita Desa',
             'title' => 'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) TA 2027',
-            'slug' => 'musrenbangdes-ta-2027',
             'body' => 'Pemerintah Desa Cipetir bersama BPD, tokoh masyarakat, dan perwakilan ketua RT/RW menggelar Musrenbangdes untuk menyepakati skala prioritas pembangunan infrastruktur jalan lingkungan, rehabilitasi saluran irigasi pertanian, serta penguatan permodalan BUMDes dan UMKM lokal.',
             'header_img' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80',
             'event_date' => '25 Nov 2026',
@@ -17,33 +16,48 @@
         ],
         [
             'id' => 2,
-            'category' => 'Agenda Kegiatan',
-            'title' => 'Gerakan Jumat Bersih & Normalisasi Saluran Air Kedusunan Cipetir Wetan',
-            'slug' => 'gerakan-jumat-bersih-cipetir-wetan',
-            'body' => 'Mengantisipasi puncak musim penghujan di wilayah lereng Kadudampit, perangkat desa bersama Karang Taruna Tunas Cipetir dan warga melaksanakan kerja bakti pembersihan drainase serta penanaman pohon penahan erosi di sepanjang tebing jalan desa.',
-            'header_img' => 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '20 Nov 2026',
-            'location' => 'RW 03 & RW 04 Cipetir Wetan',
+            'category' => 'Laporan Kegiatan',
+            'title' => 'Kerja Bakti Perbaikan Gorong-Gorong & Saluran Drainase Lingkungan',
+            'body' => 'Kegiatan gotong royong warga bersama Ketua RT 002/RW 01 dan perangkat kewilayahan dalam membersihkan sendimentasi lumpur serta memperbaiki dinding gorong-gorong agar aliran air hujan lancar dan tidak meluap ke jalan lingkungan kampung.',
+            'header_img' => null,
+            'event_date' => '28 Nov 2026',
+            'location' => 'RT 002 / RW 01 Kp. Babakan',
         ],
         [
             'id' => 3,
-            'category' => 'Pengumuman',
-            'title' => 'Jadwal Pelayanan Posyandu Balita & Pemeriksaan Kesehatan Lansia',
-            'slug' => 'jadwal-posyandu-balita-lansia',
-            'body' => 'Diberitahukan kepada seluruh warga Desa Cipetir agar membawa buku KIA pada pelaksanaan Posyandu rutin bulanan yang disertai pemberian makanan tambahan (PMT) bergizi, pengukuran antropometri digital, serta pemeriksaan tekanan darah gratis bagi lansia.',
-            'header_img' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '15 Nov 2026',
-            'location' => 'Posyandu Melati 1 - 6 Desa Cipetir',
+            'category' => 'Berita Desa',
+            'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa',
+            'body' => 'Pemerintah Desa Cipetir resmi meluncurkan portal informasi dan layanan daring untuk mempermudah masyarakat mengecek persyaratan surat administrasi, memantau realisasi APBDes secara transparan, dan menyampaikan aduan melalui sistem kode tiket.',
+            'header_img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+            'event_date' => '20 Nov 2026',
+            'location' => 'Kantor Desa Cipetir',
         ],
         [
             'id' => 4,
+            'category' => 'Laporan Kegiatan',
+            'title' => 'Ronda Malam & Siskamling Terpadu Bersama Karang Taruna Tunas Cipetir',
+            'body' => 'Pelaksanaan patroli keamanan lingkungan rutin malam hari oleh jajaran Kepala Dusun II, pengurus RW, dan anggota Karang Taruna untuk menjaga kondusivitas wilayah serta mendata tamu wajib lapor 1x24 jam di permukiman warga.',
+            'header_img' => null,
+            'event_date' => '21 Nov 2026',
+            'location' => 'Dusun II Cipetir Wetan',
+        ],
+        [
+            'id' => 5,
             'category' => 'Berita Desa',
-            'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa',
-            'slug' => 'digitalisasi-pelayanan-surat-apbdes',
-            'body' => 'Pemerintah Desa Cipetir resmi meluncurkan portal informasi dan layanan daring untuk mempermudah masyarakat mengecek persyaratan surat administrasi, memantau realisasi APBDes secara transparan, dan menyampaikan aduan melalui sistem kode tiket.',
-            'header_img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '10 Nov 2026',
-            'location' => 'Kantor Desa Cipetir',
+            'title' => 'Panen Raya Sayuran Hortikultura Kelompok Tani Mukti di Lereng Kadudampit',
+            'body' => 'Hasil panen cabai merah keriting, tomat, dan buncis warga Desa Cipetir mengalami peningkatan kualitas setelah selesainya perbaikan saluran irigasi pertanian sepanjang 35 hektare lahan sawah dan ladang.',
+            'header_img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+            'event_date' => '15 Nov 2026',
+            'location' => 'Kedusunan Cipetir Wetan',
+        ],
+        [
+            'id' => 6,
+            'category' => 'Pengumuman',
+            'title' => 'Jadwal Pelayanan Posyandu Balita & Pemeriksaan Kesehatan Lansia Rutin',
+            'body' => 'Diberitahukan kepada seluruh warga Desa Cipetir agar membawa buku KIA pada pelaksanaan Posyandu bulanan yang disertai pemberian makanan tambahan (PMT) bergizi, pengukuran tumbuh kembang balita, serta cek tekanan darah gratis bagi lansia.',
+            'header_img' => null,
+            'event_date' => '14 Nov 2026',
+            'location' => 'Posyandu Melati 1 - 6 Desa Cipetir',
         ],
     ];
 @endphp
@@ -66,11 +80,11 @@
             <div class="flex items-center gap-2 text-xs text-emerald-200 mb-3">
                 <a href="{{ route('home') }}" class="hover:text-cipetir-gold">Beranda</a>
                 <span>/</span>
-                <span class="text-cipetir-goldLight font-bold">Profil & Berita Desa</span>
+                <span class="text-cipetir-goldLight font-bold">Profil, Berita & Laporan</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Profil, Visi Misi & Kabar Desa</h1>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Profil, Berita & Laporan Kegiatan Desa</h1>
             <p class="text-sm sm:text-base text-emerald-100 max-w-2xl mt-2">
-                Gambaran umum wilayah, sejarah singkat, arah kebijakan pembangunan, serta publikasi kegiatan resmi Pemerintah Desa Cipetir, Kecamatan Kadudampit.
+                Gambaran umum wilayah, visi misi pembangunan, publikasi berita resmi, serta laporan kegiatan kewilayahan Desa Cipetir.
             </p>
         </div>
     </section>
@@ -78,7 +92,6 @@
     <!-- Sejarah, Geografis & Visi Misi -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Kiri: Sejarah & Geografis -->
             <div class="lg:col-span-7 bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm space-y-4">
                 <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green">Sejarah & Wilayah</span>
                 <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white">Desa Agraris di Kaki Gunung Gede Pangrango</h2>
@@ -109,7 +122,6 @@
                 </div>
             </div>
 
-            <!-- Kanan: Visi & Misi -->
             <div class="lg:col-span-5 bg-cipetir-dark text-white rounded-2xl p-6 sm:p-8 border-t-4 border-cipetir-gold shadow-lg space-y-6">
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-gold">Visi Desa Cipetir</span>
@@ -143,16 +155,15 @@
         </div>
     </section>
 
-    <!-- Berita, Agenda & Pengumuman Desa -->
+    <!-- Berita & Laporan Kegiatan (Dual Card Layout: Dengan Gambar vs Tanpa Gambar) -->
     <section class="bg-gray-100/80 dark:bg-gray-900 py-12 border-t border-gray-200 dark:border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Publikasi Resmi</span>
-                    <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Berita & Agenda Kegiatan Desa</h2>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Publikasi & Dokumentasi</span>
+                    <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Berita & Laporan Kegiatan Desa</h2>
                 </div>
 
-                <!-- Filter Kategori -->
                 <div class="flex flex-wrap gap-1.5">
                     <template x-for="cat in categories" :key="cat">
                         <button 
@@ -165,30 +176,72 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 <template x-for="page in filteredPages" :key="page.id">
-                    <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:border-cipetir-gold hover:shadow-md transition flex flex-col justify-between">
-                        <div>
-                            <div class="relative h-48 bg-gray-900">
-                                <img :src="page.header_img" :alt="page.title" class="w-full h-full object-cover">
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-cipetir-gold text-cipetir-dark text-[11px] font-extrabold shadow" x-text="page.category"></span>
-                            </div>
-                            <div class="p-6">
-                                <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-2">
-                                    <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="page.event_date"></span>
-                                    <span>•</span>
-                                    <span class="truncate" x-text="page.location"></span>
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:border-cipetir-gold hover:shadow-md transition flex flex-col justify-between h-full">
+                        
+                        <!-- VARIASI A: CARD DENGAN GAMBAR -->
+                        <template x-if="page.header_img">
+                            <div class="flex-1 flex flex-col">
+                                <div class="relative h-44 bg-gray-900 shrink-0 overflow-hidden">
+                                    <img :src="page.header_img" :alt="page.title" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                                    <span 
+                                        :class="page.category === 'Laporan Kegiatan' ? 'bg-cipetir-green text-white' : 'bg-cipetir-gold text-cipetir-dark'"
+                                        class="absolute top-3 left-3 px-3 py-1 rounded-lg text-[11px] font-extrabold shadow"
+                                        x-text="page.category"
+                                    ></span>
                                 </div>
-                                <h3 class="text-base font-extrabold text-cipetir-dark dark:text-white mb-2 line-clamp-2" x-text="page.title"></h3>
-                                <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 line-clamp-3 leading-relaxed" x-text="page.body"></p>
+                                <div class="p-5 flex-1 flex flex-col">
+                                    <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-1.5">
+                                        <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="page.event_date"></span>
+                                        <span>•</span>
+                                        <span class="truncate" x-text="page.location"></span>
+                                    </div>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-cipetir-dark dark:text-white line-clamp-2 leading-snug" x-text="page.title"></h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed mt-2" x-text="page.body"></p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="px-6 pb-6">
+                        </template>
+
+                        <!-- VARIASI B: CARD TANPA GAMBAR -->
+                        <template x-if="!page.header_img">
+                            <div class="flex-1 flex flex-col">
+                                <div class="h-1.5 w-full bg-gradient-to-r from-cipetir-green via-cipetir-emerald to-cipetir-gold shrink-0"></div>
+                                <div class="p-5 flex-1 flex flex-col">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span 
+                                            :class="page.category === 'Laporan Kegiatan' 
+                                                ? 'bg-emerald-100 text-cipetir-green dark:bg-emerald-950 dark:text-emerald-300' 
+                                                : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-cipetir-gold'"
+                                            class="px-3 py-1 rounded-lg text-[11px] font-extrabold"
+                                            x-text="page.category"
+                                        ></span>
+                                        <div class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 text-cipetir-green dark:text-cipetir-gold flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mb-1.5">
+                                        <span class="text-cipetir-emerald dark:text-cipetir-gold" x-text="page.event_date"></span>
+                                        <span>•</span>
+                                        <span class="truncate" x-text="page.location"></span>
+                                    </div>
+
+                                    <h3 class="text-base font-extrabold text-cipetir-dark dark:text-white line-clamp-2 leading-snug" x-text="page.title"></h3>
+                                    <p class="text-xs sm:text-[13px] text-gray-600 dark:text-gray-300 line-clamp-5 leading-relaxed mt-2.5" x-text="page.body"></p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Footer Seragam -->
+                        <div class="px-5 py-3.5 border-t border-gray-100 dark:border-gray-700/80 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/60 shrink-0">
+                            <span class="text-[11px] font-semibold text-gray-400" x-text="page.header_img ? 'Dokumentasi Foto' : 'Laporan Tertulis'"></span>
                             <button 
                                 @click="selectedArticle = page"
-                                class="text-xs font-extrabold text-cipetir-green dark:text-cipetir-gold hover:underline"
+                                class="text-xs font-extrabold text-cipetir-green dark:text-cipetir-gold hover:underline inline-flex items-center gap-1"
                             >
-                                Baca Selengkapnya &rarr;
+                                <span x-text="page.category === 'Laporan Kegiatan' ? 'Detail Kegiatan' : 'Baca Selengkapnya'"></span>
+                                <span>&rarr;</span>
                             </button>
                         </div>
                     </article>
@@ -197,20 +250,29 @@
         </div>
     </section>
 
-    <!-- Modal Baca Artikel Lengkap -->
+    <!-- Modal Baca Artikel / Detail Laporan -->
     <div x-show="selectedArticle" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div @click.away="selectedArticle = null" class="bg-white dark:bg-gray-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-t-4 border-cipetir-gold">
             <template x-if="selectedArticle">
                 <div>
-                    <div class="relative h-64 bg-gray-900">
-                        <img :src="selectedArticle.header_img" :alt="selectedArticle.title" class="w-full h-full object-cover">
-                        <button @click="selectedArticle = null" class="absolute top-4 right-4 bg-black/70 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cipetir-gold hover:text-cipetir-dark">
-                            Tutup &times;
-                        </button>
-                    </div>
+                    <template x-if="selectedArticle.header_img">
+                        <div class="relative h-64 bg-gray-900">
+                            <img :src="selectedArticle.header_img" :alt="selectedArticle.title" class="w-full h-full object-cover">
+                            <button @click="selectedArticle = null" class="absolute top-4 right-4 bg-black/70 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cipetir-gold hover:text-cipetir-dark">
+                                Tutup &times;
+                            </button>
+                        </div>
+                    </template>
                     <div class="p-6 sm:p-8">
-                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green" x-text="selectedArticle.category"></span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-cipetir-dark dark:text-white mt-3 mb-2" x-text="selectedArticle.title"></h3>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green" x-text="selectedArticle.category"></span>
+                            <template x-if="!selectedArticle.header_img">
+                                <button @click="selectedArticle = null" class="text-xs font-bold text-gray-400 hover:text-cipetir-dark dark:hover:text-white">
+                                    Tutup &times;
+                                </button>
+                            </template>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-cipetir-dark dark:text-white mb-2" x-text="selectedArticle.title"></h3>
                         <p class="text-xs text-gray-500 mb-5">
                             Tanggal: <strong x-text="selectedArticle.event_date"></strong> • Lokasi: <strong x-text="selectedArticle.location"></strong>
                         </p>
