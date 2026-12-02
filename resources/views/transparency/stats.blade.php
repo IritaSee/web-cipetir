@@ -12,11 +12,11 @@
             'male_population' => 3250,
             'female_population' => 3170,
             'ages' => [
-                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 540, 'color' => '#06B6D4'],
-                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 780, 'color' => '#10B981'],
-                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 690, 'color' => '#F59E0B'],
-                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3760, 'color' => '#064E3B'],
-                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 650, 'color' => '#6366F1'],
+                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 540, 'color' => '#06B6D4', 'icon' => asset('images/stats/bayi-balita.png')],
+                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 780, 'color' => '#10B981', 'icon' => asset('images/stats/anak-anak.png')],
+                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 690, 'color' => '#F59E0B', 'icon' => asset('images/stats/remaja.png')],
+                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3760, 'color' => '#064E3B', 'icon' => asset('images/stats/dewasa.png')],
+                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 650, 'color' => '#6366F1', 'icon' => asset('images/stats/lansia.png')],
             ]
         ],
         '2025' => [
@@ -26,11 +26,11 @@
             'male_population' => 3185,
             'female_population' => 3110,
             'ages' => [
-                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 525, 'color' => '#06B6D4'],
-                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 770, 'color' => '#10B981'],
-                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 680, 'color' => '#F59E0B'],
-                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3685, 'color' => '#064E3B'],
-                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 635, 'color' => '#6366F1'],
+                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 525, 'color' => '#06B6D4', 'icon' => asset('images/stats/bayi-balita.png')],
+                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 770, 'color' => '#10B981', 'icon' => asset('images/stats/anak-anak.png')],
+                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 680, 'color' => '#F59E0B', 'icon' => asset('images/stats/remaja.png')],
+                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3685, 'color' => '#064E3B', 'icon' => asset('images/stats/dewasa.png')],
+                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 635, 'color' => '#6366F1', 'icon' => asset('images/stats/lansia.png')],
             ]
         ]
     ];
@@ -191,29 +191,47 @@
     <!-- 6 Kartu Ringkasan Populasi -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
-                <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(current.male_population)"></p>
-                <span class="text-xs font-bold text-gray-500">Laki-laki</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/laki-laki.png') }}" alt="Laki-laki" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(current.male_population)"></p>
+                    <span class="text-xs font-bold text-gray-500">Laki-laki</span>
+                </div>
             </div>
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
-                <p class="text-2xl font-black text-amber-600" x-text="formatNumber(current.female_population)"></p>
-                <span class="text-xs font-bold text-gray-500">Perempuan</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/perempuan.png') }}" alt="Perempuan" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-amber-600" x-text="formatNumber(current.female_population)"></p>
+                    <span class="text-xs font-bold text-gray-500">Perempuan</span>
+                </div>
             </div>
-            <div class="bg-cipetir-dark text-white p-4 rounded-2xl border-2 border-cipetir-gold text-center shadow-md">
-                <p class="text-2xl font-black text-cipetir-gold" x-text="formatNumber(current.total_population)"></p>
-                <span class="text-xs font-bold text-gray-300">Total Jiwa</span>
+            <div class="bg-cipetir-dark text-white p-4 rounded-2xl border-2 border-cipetir-gold shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/total-jiwa-gelap.png') }}" alt="Total Jiwa" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-gold" x-text="formatNumber(current.total_population)"></p>
+                    <span class="text-xs font-bold text-gray-300">Total Jiwa</span>
+                </div>
             </div>
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
-                <p class="text-2xl font-black text-cipetir-dark dark:text-white" x-text="formatNumber(current.total_kk)"></p>
-                <span class="text-xs font-bold text-gray-500">Kepala Keluarga</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/kepala-keluarga.png') }}" alt="Kepala Keluarga" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-dark dark:text-white" x-text="formatNumber(current.total_kk)"></p>
+                    <span class="text-xs font-bold text-gray-500">Kepala Keluarga</span>
+                </div>
             </div>
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
-                <p class="text-2xl font-black text-cipetir-dark dark:text-white">4</p>
-                <span class="text-xs font-bold text-gray-500">Kedusunan</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/kedusunan.png') }}" alt="Kedusunan" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-dark dark:text-white">4</p>
+                    <span class="text-xs font-bold text-gray-500">Kedusunan</span>
+                </div>
             </div>
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-md">
-                <p class="text-2xl font-black text-cipetir-emerald">16</p>
-                <span class="text-xs font-bold text-gray-500">Rukun Tetangga</span>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="{{ asset('images/stats/rukun-tetangga.png') }}" alt="Rukun Tetangga" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-emerald">16</p>
+                    <span class="text-xs font-bold text-gray-500">Rukun Tetangga</span>
+                </div>
             </div>
         </div>
     </section>
@@ -238,7 +256,7 @@
                 <div class="space-y-2.5 pt-4 border-t border-gray-100 dark:border-gray-700 text-xs">
                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-[#064E3B] shrink-0"></span>
+                            <img src="{{ asset('images/stats/laki-laki.png') }}" alt="Laki-laki" class="w-7 h-7 rounded-lg object-contain shrink-0">
                             <span class="font-bold text-cipetir-dark dark:text-gray-200">Laki-laki</span>
                         </div>
                         <div class="font-extrabold">
@@ -249,7 +267,7 @@
 
                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-[#EAB308] shrink-0"></span>
+                            <img src="{{ asset('images/stats/perempuan.png') }}" alt="Perempuan" class="w-7 h-7 rounded-lg object-contain shrink-0">
                             <span class="font-bold text-cipetir-dark dark:text-gray-200">Perempuan</span>
                         </div>
                         <div class="font-extrabold">
@@ -282,7 +300,7 @@
                         <template x-for="(age, index) in current.ages" :key="index">
                             <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 text-xs">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-3.5 h-3.5 rounded-full shrink-0" :style="'background-color: ' + age.color"></span>
+                                    <img :src="age.icon" :alt="age.label" class="w-7 h-7 rounded-lg object-contain shrink-0">
                                     <span class="font-bold text-cipetir-dark dark:text-gray-200 truncate" x-text="age.label"></span>
                                 </div>
                                 <div class="shrink-0 text-right ml-2">

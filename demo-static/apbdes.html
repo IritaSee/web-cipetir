@@ -1,33 +1,592 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-  <title>APBDes | Demo Desa Cipetir</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparansi APBDes - Desa Cipetir Kab. Sukabumi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cipetir: {
+                            green: '#064E3B',      // Hijau Tua Sukabumi
+                            emerald: '#15803D',    // Hijau Utama
+                            gold: '#EAB308',       // Kuning Emas
+                            goldLight: '#FACC15',  // Kuning Cerah
+                            dark: '#111827',       // Hitam Karbon
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .high-contrast {
+            filter: contrast(130%);
+        }
+        .highlight-links a, .highlight-links button {
+            outline: 2px dashed #EAB308 !important;
+            background-color: rgba(234, 179, 8, 0.15) !important;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body>
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
-  <div class="demo-notice">PROTOTIPE: seluruh data merupakan contoh, bukan data resmi Desa Cipetir. Jangan masukkan data pribadi.</div>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">DESA CIPETIR <small>Demo portal desa</small></a><nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/layanan">Layanan Publik</a><a aria-current="page" href="/apbdes">APBDes</a><a href="/statistik">Statistik</a><a href="/pengaduan">Pengaduan</a></nav></div></header>
-  <main id="konten">
-    <section class="hero hero-short"><div class="container"><p class="eyebrow">Contoh keterbukaan informasi</p><h1>Transparansi APBDes</h1><p>Angka dan kegiatan di bawah ini adalah data contoh, bukan laporan keuangan desa.</p></div></section>
-    <section class="container section">
-      <label for="tahun-anggaran">Tahun anggaran contoh</label>
-      <select id="tahun-anggaran" data-year-select="finance"><option value="2026">2026</option><option value="2025">2025</option></select>
-      <div data-year-group="finance" data-year="2026">
-        <h2>Ikhtisar Keuangan Desa 2026</h2>
-        <div class="metrics"><article class="metric"><h3>Saldo awal</h3><strong>Rp 125.000.000</strong></article><article class="metric"><h3>Pendapatan</h3><strong>Rp 1.850.000.000</strong></article><article class="metric"><h3>Belanja</h3><strong>Rp 1.420.000.000</strong></article><article class="metric"><h3>Sisa anggaran</h3><strong>Rp 555.000.000</strong></article></div>
-        <h2 class="subheading">Contoh rincian kegiatan</h2>
-        <div class="activity-list"><article class="card"><h3>Pembangunan jalan lingkungan</h3><p>Rp 420.000.000 · Progres 100%</p></article><article class="card"><h3>Rehabilitasi saluran irigasi dan drainase</h3><p>Rp 315.000.000 · Progres 85%</p></article><article class="card"><h3>Bantuan langsung tunai dan ketahanan pangan</h3><p>Rp 360.000.000 · Progres 75%</p></article><article class="card"><h3>Sarana posyandu dan pencegahan stunting</h3><p>Rp 145.000.000 · Progres 60%</p></article><article class="card"><h3>Digitalisasi pelayanan desa</h3><p>Rp 180.000.000 · Progres 90%</p></article></div>
-      </div>
-      <div data-year-group="finance" data-year="2025" hidden>
-        <h2>Ikhtisar Keuangan Desa 2025</h2>
-        <div class="metrics"><article class="metric"><h3>Saldo awal</h3><strong>Rp 98.000.000</strong></article><article class="metric"><h3>Pendapatan</h3><strong>Rp 1.720.000.000</strong></article><article class="metric"><h3>Belanja</h3><strong>Rp 1.693.000.000</strong></article><article class="metric"><h3>Sisa anggaran</h3><strong>Rp 125.000.000</strong></article></div>
-        <h2 class="subheading">Contoh rincian kegiatan</h2>
-        <div class="activity-list"><article class="card"><h3>Pembangunan tembok penahan tanah</h3><p>Rp 510.000.000 · Progres 100%</p></article><article class="card"><h3>Penyertaan modal BUMDes unit agrowisata</h3><p>Rp 450.000.000 · Progres 100%</p></article><article class="card"><h3>Penerangan jalan umum tenaga surya</h3><p>Rp 733.000.000 · Progres 100%</p></article></div>
-      </div>
-      <p class="notice">Foto dan dokumen bukti resmi belum tersedia.</p>
+<body 
+    x-data="{
+        fontSize: 100,
+        highContrast: false,
+        darkMode: false,
+        highlightLinks: false,
+        readingGuide: false,
+        guideY: 200,
+        a11yOpen: false,
+        clockText: '',
+        initApp() {
+            const updateClock = () => {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+                const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).replace(/\./g, ':');
+                this.clockText = `${dateStr} | ${timeStr} WIB`;
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+            this.$watch('fontSize', val => document.documentElement.style.fontSize = val + '%');
+            this.$watch('darkMode', val => document.documentElement.classList.toggle('dark', val));
+        }
+    }"
+    x-init="initApp()"
+    @mousemove.window="if(readingGuide) guideY = $event.clientY"
+    :class="{ 'high-contrast': highContrast, 'highlight-links': highlightLinks }"
+    class="bg-gray-50 dark:bg-gray-950 text-cipetir-dark dark:text-gray-100 antialiased flex flex-col min-h-screen transition-colors"
+>
+
+    <!-- GARIS PANDUAN BACA (Difabel Tools) -->
+    <div 
+        x-show="readingGuide" 
+        x-cloak 
+        :style="`top: ${guideY}px`" 
+        class="fixed left-0 right-0 h-1.5 bg-cipetir-gold/80 border-y border-black z-[100] pointer-events-none shadow-md"
+    ></div>
+
+    <!-- TOP BAR: Jam Real-Time & Login Portal -->
+    <div class="bg-cipetir-dark text-gray-200 text-xs py-2 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="font-semibold text-cipetir-goldLight" x-text="clockText">Memuat waktu...</span>
+                <span class="hidden md:inline text-gray-600">|</span>
+                <span class="hidden md:inline text-gray-300">Kec. Kadudampit, Kab. Sukabumi, Jawa Barat</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/pengaduan#lacak-tiket" class="text-gray-300 hover:text-cipetir-gold transition hidden sm:inline">
+                    Lacak Tiket Pengaduan
+                </a>
+                <a href="/admin" class="bg-cipetir-gold hover:bg-cipetir-goldLight text-cipetir-dark font-extrabold px-3 py-1 rounded text-[11px] tracking-wide transition">
+                    LOGIN PORTAL
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header x-data="{ mobileOpen: false }" class="bg-cipetir-green text-white sticky top-0 z-50 shadow-xl border-b-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Desa -->
+                <a href="/" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cipetir-gold text-cipetir-dark font-black flex flex-col items-center justify-center shadow-lg border-2 border-white/30 group-hover:scale-105 transition">
+                        <span class="text-base leading-none">DC</span>
+                        <span class="text-[8px] font-extrabold tracking-widest mt-0.5">DESA</span>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white">DESA CIPETIR</span>
+                        <span class="block text-[10px] sm:text-[11px] text-cipetir-goldLight font-semibold tracking-wider uppercase mt-1">
+                            KEC. KADUDAMPIT, KAB. SUKABUMI • PROV. JAWA BARAT
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden xl:flex items-center gap-6 text-[13px] font-bold">
+                    <a href="/" class="hover:text-cipetir-goldLight transition">
+                        Beranda
+                    </a>
+                    
+                    <!-- Dropdown Profil Desa -->
+                    <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+                        <button class="flex items-center gap-1 py-2 hover:text-cipetir-goldLight transition">
+                            <span>Profil Desa</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="open" x-cloak x-transition class="absolute left-0 mt-0 w-52 bg-white text-cipetir-dark rounded-xl shadow-2xl py-2 border border-gray-100">
+                            <a href="/profil" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Sejarah Desa</a>
+                            <a href="/profil" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Visi & Misi</a>
+                            <a href="/struktur" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Struktur Desa</a>
+                            <a href="/struktur" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Lembaga Desa</a>
+                        </div>
+                    </div>
+
+                    <a href="/profil" class="hover:text-cipetir-goldLight transition">Berita</a>
+                    <a href="/potensi" class="hover:text-cipetir-goldLight transition">
+                        Lapak
+                    </a>
+                    <a href="/layanan" class="hover:text-cipetir-goldLight transition">
+                        Layanan
+                    </a>
+                    <a href="/apbdes" class="text-cipetir-goldLight border-b-2 border-cipetir-gold pb-1">
+                        APBDes
+                    </a>
+                    <a href="/statistik" class="hover:text-cipetir-goldLight transition">
+                        Sensus
+                    </a>
+                    <a href="/galeri" class="hover:text-cipetir-goldLight transition">
+                        Galeri
+                    </a>
+                </nav>
+
+                <!-- Tombol Mobile -->
+                <button @click="mobileOpen = !mobileOpen" class="xl:hidden p-2 rounded-xl bg-cipetir-dark/40 text-cipetir-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path x-show="mobileOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileOpen" x-cloak class="xl:hidden bg-cipetir-dark border-t border-gray-800 px-4 pt-3 pb-6 space-y-1.5 text-sm font-semibold">
+            <a href="/" class="block py-2 px-3 rounded-lg text-cipetir-gold">Beranda</a>
+            <a href="/profil" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Profil & Berita Desa</a>
+            <a href="/struktur" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Struktur & Lembaga Desa</a>
+            <a href="/layanan" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Layanan Administrasi</a>
+            <a href="/potensi" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Lapak & Potensi Desa</a>
+            <a href="/apbdes" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Transparansi APBDes</a>
+            <a href="/statistik" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Sensus Penduduk</a>
+            <a href="/galeri" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Galeri</a>
+            <a href="/pengaduan" class="block mt-3 text-center bg-cipetir-gold text-cipetir-dark font-extrabold py-3 rounded-xl">Lapor Pengaduan Warga</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <div x-data="{
+    selectedYear: '2026',
+    finances: {
+        '2026' : {
+            'year' : 2026,
+            'type' : 'APBDes Perubahan TA 2026',
+            'start_bal' : 125000000,
+            'income' : 1850000000,
+            'expense' : 1420000000,
+            'justifications' : [
+                {
+                    'id' : 1,
+                    'title' : 'Pembangunan & Rabat Beton Jalan Lingkungan Kp. Babakan RW 02',
+                    'amount' : 420000000,
+                    'progress_pct' : 100,
+                    'photo_url' : 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pengecoran jalan desa sepanjang 450 meter dengan lebar 3 meter untuk memperlancar akses distribusi hasil pertanian warga.'
+                },
+                {
+                    'id' : 2,
+                    'title' : 'Rehabilitasi Saluran Irigasi & Drainase Pertanian Cipetir Wetan',
+                    'amount' : 315000000,
+                    'progress_pct' : 85,
+                    'photo_url' : 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Perbaikan dinding penahan tanah dan saluran air irigasi seluas 35 hektare lahan sawah produktif.'
+                },
+                {
+                    'id' : 3,
+                    'title' : 'Penyaluran Bantuan Langsung Tunai (BLT) Dana Desa & Ketahanan Pangan',
+                    'amount' : 360000000,
+                    'progress_pct' : 75,
+                    'photo_url' : 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Penyaluran bantuan kepada 100 Keluarga Penerima Manfaat (KPM) serta pengadaan bibit hortikultura.'
+                },
+                {
+                    'id' : 4,
+                    'title' : 'Peningkatan Sarana Posyandu & Pencegahan Stunting Balita',
+                    'amount' : 145000000,
+                    'progress_pct' : 60,
+                    'photo_url' : 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pengadaan alat ukur antropometri digital, pemberian makanan tambahan (PMT), dan insentif kader kesehatan di 6 Posyandu.'
+                },
+                {
+                    'id' : 5,
+                    'title' : 'Digitalisasi Pelayanan Desa & Pengembangan Portal Informasi Publik',
+                    'amount' : 180000000,
+                    'progress_pct' : 90,
+                    'photo_url' : 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pengadaan perangkat pelayanan terpadu, jaringan internet kantor desa, dan sistem informasi pelayanan publik.'
+                },
+            ]
+        },
+        '2025' : {
+            'year' : 2025,
+            'type' : 'Realisasi Akhir APBDes TA 2025',
+            'start_bal' : 98000000,
+            'income' : 1720000000,
+            'expense' : 1693000000,
+            'justifications' : [
+                {
+                    'id' : 6,
+                    'title' : 'Pembangunan Tembok Penahan Tanah (TPT) Area Rawan Longsor RW 04',
+                    'amount' : 510000000,
+                    'progress_pct' : 100,
+                    'photo_url' : 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pembangunan TPT sepanjang 120 meter di titik rawan pergeseran tanah wilayah RW 04.'
+                },
+                {
+                    'id' : 7,
+                    'title' : 'Penyertaan Modal BUMDes Cipetir Mandiri Unit Agrowisata',
+                    'amount' : 450000000,
+                    'progress_pct' : 100,
+                    'photo_url' : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pengembangan kios produk UMKM lokal dan penataan area wisata edukasi pertanian.'
+                },
+                {
+                    'id' : 8,
+                    'title' : 'Pemasangan 45 Titik Penerangan Jalan Umum (PJU) Tenaga Surya',
+                    'amount' : 733000000,
+                    'progress_pct' : 100,
+                    'photo_url' : 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+                    'info' : 'Pemasangan lampu jalan hemat energi di seluruh jalur utama penghubung antar-kedusunan.'
+                },
+            ]
+        }
+    },
+    activeProof: null,
+    get current() {
+        return this.finances[this.selectedYear];
+    },
+    get silpa() {
+        return (this.current.start_bal + this.current.income) - this.current.expense;
+    },
+    get absorptionPct() {
+        return ((this.current.expense / this.current.income) * 100).toFixed(1);
+    },
+    formatRupiah(angka) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(angka);
+    }
+}">
+    <!-- Header Banner -->
+    <section class="bg-gradient-to-br from-cipetir-green via-cipetir-green to-cipetir-dark text-white py-12 border-b-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-2 text-xs text-emerald-200 mb-3">
+                    <a href="/" class="hover:text-cipetir-gold">Beranda</a>
+                    <span>/</span>
+                    <span class="text-cipetir-goldLight font-bold">Transparansi APBDes</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Transparansi Keuangan & APBDes</h1>
+                <p class="text-sm sm:text-base text-emerald-100 max-w-2xl mt-2">
+                    Keterbukaan pengelolaan Anggaran Pendapatan dan Belanja Desa beserta rincian justifikasi dan dokumentasi fisik kegiatan pembangunan Desa Cipetir.
+                </p>
+            </div>
+
+            <!-- Filter Tahun Anggaran -->
+            <div class="flex items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-emerald-700/60 self-start">
+                <template x-for="year in Object.keys(finances).reverse()" :key="year">
+                    <button 
+                        @click="selectedYear = year"
+                        :class="selectedYear === year ? 'bg-cipetir-gold text-cipetir-dark font-extrabold shadow' : 'text-gray-200 hover:text-white font-semibold'"
+                        class="px-4 py-2 rounded-lg text-xs sm:text-sm transition"
+                        x-text="'TA ' + year"
+                    ></button>
+                </template>
+            </div>
+        </div>
     </section>
-  </main>
-  <footer class="site-footer"><div class="container">Demo portal Desa Cipetir. Data dan layanan pada halaman ini belum resmi.</div></footer>
+
+    <!-- 3 Kolom Utama APBDes + Banner SiLPA (Selaras dengan Beranda) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Pendapatan -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-cipetir-green dark:text-cipetir-gold">Pendapatan</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-cipetir-green text-xs font-extrabold">100%</span>
+                </div>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm" x-text="formatRupiah(current.income)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-cipetir-emerald" x-text="formatRupiah(current.income)"></strong></div>
+                </div>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-emerald h-2.5 rounded-full" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Belanja -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-amber-600 dark:text-cipetir-gold">Belanja</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold" x-text="absorptionPct + '%'"></span>
+                </div>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm" x-text="formatRupiah(current.income)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-amber-600" x-text="formatRupiah(current.expense)"></strong></div>
+                </div>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-gold h-2.5 rounded-full" :style="'width: ' + absorptionPct + '%'"></div>
+                </div>
+            </div>
+
+            <!-- Pembiayaan / Saldo Awal -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-base font-extrabold text-cipetir-dark dark:text-white">Pembiayaan</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-extrabold">SiLPA Awal</span>
+                </div>
+                <div class="text-xs space-y-1.5">
+                    <div class="flex justify-between"><span class="text-gray-500">Saldo Awal Tahun:</span><strong class="text-sm" x-text="formatRupiah(current.start_bal)"></strong></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Status Dokumen:</span><strong class="text-sm text-cipetir-emerald" x-text="current.type"></strong></div>
+                </div>
+                <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
+                    <div class="bg-cipetir-dark dark:bg-cipetir-goldLight h-2.5 rounded-full" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner SiLPA -->
+        <div class="bg-cipetir-dark text-white rounded-2xl p-5 border-2 border-cipetir-gold flex flex-wrap items-center justify-between gap-4 shadow-md">
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-cipetir-goldLight" x-text="'SiLPA (Sisa Lebih Perhitungan Anggaran) TA ' + current.year"></span>
+            <span class="text-xl sm:text-2xl font-black text-white" x-text="formatRupiah(silpa)"></span>
+        </div>
+    </section>
+
+    <!-- Daftar Justifikasi & Bukti Fisik -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Pertanggungjawaban Kegiatan</span>
+            <h2 class="text-2xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Rincian Realisasi & Bukti Fisik</h2>
+        </div>
+
+        <div class="space-y-4">
+            <template x-for="item in current.justifications" :key="item.id">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:border-cipetir-gold transition">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                                <span 
+                                    :class="item.progress_pct === 100 ? 'bg-emerald-100 text-cipetir-green' : 'bg-amber-100 text-amber-800'"
+                                    class="px-2.5 py-1 rounded-md text-xs font-extrabold"
+                                    x-text="item.progress_pct === 100 ? 'Selesai 100%' : 'Progres ' + item.progress_pct + '%'"
+                                ></span>
+                                <span class="text-sm font-black text-cipetir-dark dark:text-cipetir-gold" x-text="formatRupiah(item.amount)"></span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-cipetir-dark dark:text-white mb-1" x-text="item.title"></h3>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed" x-text="item.info"></p>
+
+                            <div class="mt-4 max-w-md">
+                                <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
+                                    <div 
+                                        :class="item.progress_pct === 100 ? 'bg-cipetir-emerald' : 'bg-cipetir-gold'"
+                                        class="h-2.5 rounded-full" 
+                                        :style="'width: ' + item.progress_pct + '%'"
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            <button 
+                                @click="activeProof = item"
+                                class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-cipetir-green hover:bg-cipetir-emerald text-white text-xs font-extrabold px-5 py-3 rounded-xl transition"
+                            >
+                                <span>Lihat Bukti Foto</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Modal Preview Foto Bukti -->
+    <div x-show="activeProof" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div @click.away="activeProof = null" class="bg-white dark:bg-gray-900 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-cipetir-gold">
+            <template x-if="activeProof">
+                <div>
+                    <div class="relative h-64 sm:h-80 bg-gray-900">
+                        <img :src="activeProof.photo_url" :alt="activeProof.title" class="w-full h-full object-cover">
+                        <button @click="activeProof = null" class="absolute top-4 right-4 bg-black/70 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cipetir-gold hover:text-cipetir-dark">
+                            Tutup &times;
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-cipetir-green" x-text="'Progres: ' + activeProof.progress_pct + '%'"></span>
+                            <span class="text-sm font-black text-cipetir-dark dark:text-cipetir-gold" x-text="formatRupiah(activeProof.amount)"></span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-cipetir-dark dark:text-white mb-2" x-text="activeProof.title"></h3>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed" x-text="activeProof.info"></p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <!-- FOOTER (4 Kolom + Statistik Pengunjung + Bottom Bar) -->
+    <footer class="bg-cipetir-dark text-gray-300 border-t-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Identitas -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-cipetir-gold text-cipetir-dark font-black flex items-center justify-center text-base">DC</div>
+                    <div>
+                        <span class="block font-extrabold text-white text-base leading-none">Desa Cipetir</span>
+                        <span class="block text-[11px] text-cipetir-gold font-bold uppercase mt-1">CIPETIR • SUKABUMI</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Portal informasi dan layanan digital administrasi pemerintahan desa. Membangun wilayah mandiri, transparan, dan inovatif melalui pemanfaatan teknologi informasi untuk pelayanan masyarakat yang lebih baik.
+                </p>
+            </div>
+
+            <!-- Hubungi Kami -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Hubungi Kami</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li>Jl. Raya Cipetir, Kec. Kadudampit</li>
+                    <li>Kab. Sukabumi, Prov. Jawa Barat 43153</li>
+                    <li>Telp: <span class="text-white font-semibold">(0266) 123-456</span></li>
+                    <li>WA: <a href="https://wa.me/6281234567890" target="_blank" class="text-cipetir-gold hover:underline font-semibold">+62 812-3456-7890 (Chat WA)</a></li>
+                    <li>Email: <span class="text-white">pemdes@cipetir-sukabumi.desa.id</span></li>
+                </ul>
+            </div>
+
+            <!-- Media Sosial & Tautan -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Media Sosial</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                    Ikuti kami untuk mendapatkan update berita, transparansi anggaran, dan kegiatan terbaru Desa Cipetir.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">Instagram</a>
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">Facebook</a>
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">YouTube</a>
+                </div>
+            </div>
+
+            <!-- Statistik Pengunjung -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Statistik Pengunjung</h4>
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Sedang Online</span>
+                        <span class="font-extrabold text-cipetir-gold">1</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Hari Ini</span>
+                        <span class="font-bold text-white">24</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Minggu Ini</span>
+                        <span class="font-bold text-white">148</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Bulan Ini</span>
+                        <span class="font-bold text-white">619</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-gray-800">
+                        <span class="text-gray-400">Tahun Ini</span>
+                        <span class="font-extrabold text-emerald-400">4,914</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-black/60 py-4 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+                <div class="flex gap-3">
+                    <a href="#" class="hover:text-cipetir-gold">Kebijakan Privasi</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-cipetir-gold">Ketentuan Hukum</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-cipetir-gold">Aturan Desa</a>
+                </div>
+                <p>&copy; 2026 <strong class="text-gray-300">DESA CIPETIR KAB. SUKABUMI</strong>. All Rights Reserved.</p>
+                <div class="flex gap-4 font-semibold">
+                    <a href="/" class="hover:text-cipetir-gold">Beranda</a>
+                    <a href="/struktur" class="hover:text-cipetir-gold">Aparatur</a>
+                    <a href="/profil" class="hover:text-cipetir-gold">Berita</a>
+                    <a href="/pengaduan" class="hover:text-cipetir-gold">Lapor</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WIDGETS: Difabel Tools & Chat WA -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5">
+        <!-- Panel Difabel Tools -->
+        <div x-show="a11yOpen" x-cloak x-transition class="bg-white dark:bg-gray-900 text-cipetir-dark dark:text-white rounded-2xl shadow-2xl border-2 border-cipetir-gold p-4 w-64 space-y-2 text-xs">
+            <div class="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
+                <span class="font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase">Difabel Tools</span>
+                <span class="text-[11px] font-bold text-gray-500">Ukuran font: <strong x-text="fontSize + '%'"></strong></span>
+            </div>
+            <button @click="highContrast = !highContrast" :class="highContrast ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Kontras</span><span x-text="highContrast ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="darkMode = !darkMode" :class="darkMode ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Mode Gelap</span><span x-text="darkMode ? 'ON' : 'OFF'"></span>
+            </button>
+            <div class="grid grid-cols-3 gap-1.5">
+                <button @click="fontSize = Math.min(125, fontSize + 5)" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">A+ Perbesar</button>
+                <button @click="fontSize = 100" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">Aa Standar</button>
+                <button @click="fontSize = Math.max(85, fontSize - 5)" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">A- Perkecil</button>
+            </div>
+            <button @click="highlightLinks = !highlightLinks" :class="highlightLinks ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Stabilo Link</span><span x-text="highlightLinks ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="readingGuide = !readingGuide" :class="readingGuide ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Garis Panduan</span><span x-text="readingGuide ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="fontSize = 100; highContrast = false; darkMode = false; highlightLinks = false; readingGuide = false" class="w-full text-center py-1.5 text-red-600 font-extrabold hover:underline">
+                Reset Semua
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button @click="a11yOpen = !a11yOpen" class="bg-cipetir-dark hover:bg-gray-800 text-cipetir-gold border-2 border-cipetir-gold px-3.5 py-2.5 rounded-full shadow-lg font-extrabold text-xs flex items-center gap-1.5 transition">
+                <span>♿ Difabel Tools</span>
+            </button>
+            <a href="https://wa.me/6281234567890" target="_blank" title="Hubungi Kami via WA" class="bg-cipetir-emerald hover:bg-green-600 text-white px-3.5 py-2.5 rounded-full shadow-lg border-2 border-white text-xs font-extrabold transition">
+                Chat WA
+            </a>
+        </div>
+    </div>
+
 </body>
 </html>

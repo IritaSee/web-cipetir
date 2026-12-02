@@ -1,27 +1,644 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-  <title>Statistik | Demo Desa Cipetir</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik & Sensus Penduduk - Desa Cipetir Kab. Sukabumi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cipetir: {
+                            green: '#064E3B',      // Hijau Tua Sukabumi
+                            emerald: '#15803D',    // Hijau Utama
+                            gold: '#EAB308',       // Kuning Emas
+                            goldLight: '#FACC15',  // Kuning Cerah
+                            dark: '#111827',       // Hitam Karbon
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .high-contrast {
+            filter: contrast(130%);
+        }
+        .highlight-links a, .highlight-links button {
+            outline: 2px dashed #EAB308 !important;
+            background-color: rgba(234, 179, 8, 0.15) !important;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body>
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
-  <div class="demo-notice">PROTOTIPE: seluruh data merupakan contoh, bukan data resmi Desa Cipetir. Jangan masukkan data pribadi.</div>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">DESA CIPETIR <small>Demo portal desa</small></a><nav aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/layanan">Layanan Publik</a><a href="/apbdes">APBDes</a><a aria-current="page" href="/statistik">Statistik</a><a href="/pengaduan">Pengaduan</a></nav></div></header>
-  <main id="konten">
-    <section class="hero hero-short"><div class="container"><p class="eyebrow">Contoh data demografi</p><h1>Statistik Kependudukan Desa</h1><p>Angka di halaman ini adalah contoh dan tidak mewakili data resmi penduduk.</p></div></section>
-    <section class="container section">
-      <label for="tahun-statistik">Tahun data contoh</label><select id="tahun-statistik" data-year-select="stats"><option value="2026">2026</option><option value="2025">2025</option></select>
-      <div data-year-group="stats" data-year="2026">
-        <h2>Ringkasan 2026</h2><div class="metrics"><article class="metric"><h3>Total penduduk</h3><strong>6.420</strong></article><article class="metric"><h3>Kepala keluarga</h3><strong>1.985</strong></article><article class="metric"><h3>Laki-laki</h3><strong>3.250</strong><span>50,6%</span></article><article class="metric"><h3>Perempuan</h3><strong>3.170</strong><span>49,4%</span></article></div>
-        <h2 class="subheading">Distribusi Kelompok Usia</h2><div class="card"><dl class="age-list"><div><dt>0 - 5 tahun</dt><dd>540 jiwa</dd></div><div><dt>6 - 12 tahun</dt><dd>780 jiwa</dd></div><div><dt>13 - 17 tahun</dt><dd>690 jiwa</dd></div><div><dt>18 - 25 tahun</dt><dd>920 jiwa</dd></div><div><dt>26 - 40 tahun</dt><dd>1.540 jiwa</dd></div><div><dt>41 - 54 tahun</dt><dd>1.130 jiwa</dd></div><div><dt>55 tahun ke atas</dt><dd>820 jiwa</dd></div></dl></div>
-      </div>
-      <div data-year-group="stats" data-year="2025" hidden>
-        <h2>Ringkasan 2025</h2><div class="metrics"><article class="metric"><h3>Total penduduk</h3><strong>6.295</strong></article><article class="metric"><h3>Kepala keluarga</h3><strong>1.940</strong></article><article class="metric"><h3>Laki-laki</h3><strong>3.185</strong><span>50,6%</span></article><article class="metric"><h3>Perempuan</h3><strong>3.110</strong><span>49,4%</span></article></div>
-        <h2 class="subheading">Distribusi Kelompok Usia</h2><div class="card"><dl class="age-list"><div><dt>0 - 5 tahun</dt><dd>525 jiwa</dd></div><div><dt>6 - 12 tahun</dt><dd>770 jiwa</dd></div><div><dt>13 - 17 tahun</dt><dd>680 jiwa</dd></div><div><dt>18 - 25 tahun</dt><dd>905 jiwa</dd></div><div><dt>26 - 40 tahun</dt><dd>1.510 jiwa</dd></div><div><dt>41 - 54 tahun</dt><dd>1.105 jiwa</dd></div><div><dt>55 tahun ke atas</dt><dd>800 jiwa</dd></div></dl></div>
-      </div>
+<body 
+    x-data="{
+        fontSize: 100,
+        highContrast: false,
+        darkMode: false,
+        highlightLinks: false,
+        readingGuide: false,
+        guideY: 200,
+        a11yOpen: false,
+        clockText: '',
+        initApp() {
+            const updateClock = () => {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+                const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).replace(/\./g, ':');
+                this.clockText = `${dateStr} | ${timeStr} WIB`;
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+            this.$watch('fontSize', val => document.documentElement.style.fontSize = val + '%');
+            this.$watch('darkMode', val => document.documentElement.classList.toggle('dark', val));
+        }
+    }"
+    x-init="initApp()"
+    @mousemove.window="if(readingGuide) guideY = $event.clientY"
+    :class="{ 'high-contrast': highContrast, 'highlight-links': highlightLinks }"
+    class="bg-gray-50 dark:bg-gray-950 text-cipetir-dark dark:text-gray-100 antialiased flex flex-col min-h-screen transition-colors"
+>
+
+    <!-- GARIS PANDUAN BACA (Difabel Tools) -->
+    <div 
+        x-show="readingGuide" 
+        x-cloak 
+        :style="`top: ${guideY}px`" 
+        class="fixed left-0 right-0 h-1.5 bg-cipetir-gold/80 border-y border-black z-[100] pointer-events-none shadow-md"
+    ></div>
+
+    <!-- TOP BAR: Jam Real-Time & Login Portal -->
+    <div class="bg-cipetir-dark text-gray-200 text-xs py-2 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="font-semibold text-cipetir-goldLight" x-text="clockText">Memuat waktu...</span>
+                <span class="hidden md:inline text-gray-600">|</span>
+                <span class="hidden md:inline text-gray-300">Kec. Kadudampit, Kab. Sukabumi, Jawa Barat</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/pengaduan#lacak-tiket" class="text-gray-300 hover:text-cipetir-gold transition hidden sm:inline">
+                    Lacak Tiket Pengaduan
+                </a>
+                <a href="/admin" class="bg-cipetir-gold hover:bg-cipetir-goldLight text-cipetir-dark font-extrabold px-3 py-1 rounded text-[11px] tracking-wide transition">
+                    LOGIN PORTAL
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header x-data="{ mobileOpen: false }" class="bg-cipetir-green text-white sticky top-0 z-50 shadow-xl border-b-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Desa -->
+                <a href="/" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-cipetir-gold text-cipetir-dark font-black flex flex-col items-center justify-center shadow-lg border-2 border-white/30 group-hover:scale-105 transition">
+                        <span class="text-base leading-none">DC</span>
+                        <span class="text-[8px] font-extrabold tracking-widest mt-0.5">DESA</span>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white">DESA CIPETIR</span>
+                        <span class="block text-[10px] sm:text-[11px] text-cipetir-goldLight font-semibold tracking-wider uppercase mt-1">
+                            KEC. KADUDAMPIT, KAB. SUKABUMI • PROV. JAWA BARAT
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden xl:flex items-center gap-6 text-[13px] font-bold">
+                    <a href="/" class="hover:text-cipetir-goldLight transition">
+                        Beranda
+                    </a>
+                    
+                    <!-- Dropdown Profil Desa -->
+                    <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+                        <button class="flex items-center gap-1 py-2 hover:text-cipetir-goldLight transition">
+                            <span>Profil Desa</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="open" x-cloak x-transition class="absolute left-0 mt-0 w-52 bg-white text-cipetir-dark rounded-xl shadow-2xl py-2 border border-gray-100">
+                            <a href="/profil" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Sejarah Desa</a>
+                            <a href="/profil" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Visi & Misi</a>
+                            <a href="/struktur" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Struktur Desa</a>
+                            <a href="/struktur" class="block px-4 py-2 text-xs font-bold hover:bg-emerald-50 hover:text-cipetir-emerald">Lembaga Desa</a>
+                        </div>
+                    </div>
+
+                    <a href="/profil" class="hover:text-cipetir-goldLight transition">Berita</a>
+                    <a href="/potensi" class="hover:text-cipetir-goldLight transition">
+                        Lapak
+                    </a>
+                    <a href="/layanan" class="hover:text-cipetir-goldLight transition">
+                        Layanan
+                    </a>
+                    <a href="/apbdes" class="hover:text-cipetir-goldLight transition">
+                        APBDes
+                    </a>
+                    <a href="/statistik" class="text-cipetir-goldLight border-b-2 border-cipetir-gold pb-1">
+                        Sensus
+                    </a>
+                    <a href="/galeri" class="hover:text-cipetir-goldLight transition">
+                        Galeri
+                    </a>
+                </nav>
+
+                <!-- Tombol Mobile -->
+                <button @click="mobileOpen = !mobileOpen" class="xl:hidden p-2 rounded-xl bg-cipetir-dark/40 text-cipetir-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path x-show="mobileOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileOpen" x-cloak class="xl:hidden bg-cipetir-dark border-t border-gray-800 px-4 pt-3 pb-6 space-y-1.5 text-sm font-semibold">
+            <a href="/" class="block py-2 px-3 rounded-lg text-cipetir-gold">Beranda</a>
+            <a href="/profil" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Profil & Berita Desa</a>
+            <a href="/struktur" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Struktur & Lembaga Desa</a>
+            <a href="/layanan" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Layanan Administrasi</a>
+            <a href="/potensi" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Lapak & Potensi Desa</a>
+            <a href="/apbdes" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Transparansi APBDes</a>
+            <a href="/statistik" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Sensus Penduduk</a>
+            <a href="/galeri" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gray-900">Galeri</a>
+            <a href="/pengaduan" class="block mt-3 text-center bg-cipetir-gold text-cipetir-dark font-extrabold py-3 rounded-xl">Lapor Pengaduan Warga</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+    window.cipetirCharts = {
+        gender: null,
+        age: null,
+        render(current) {
+            if (typeof Chart === 'undefined') return;
+
+            const fmt = (n) => new Intl.NumberFormat('id-ID').format(n);
+
+            // 1. Pie Chart Jenis Kelamin
+            const genderCtx = document.getElementById('genderPieChart');
+            if (genderCtx) {
+                const genderValues = [current.male_population, current.female_population];
+                if (this.gender) {
+                    this.gender.data.datasets[0].data = genderValues;
+                    this.gender.update();
+                } else {
+                    this.gender = new Chart(genderCtx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Laki-laki', 'Perempuan'],
+                            datasets: [{
+                                data: genderValues,
+                                backgroundColor: ['#064E3B', '#EAB308'],
+                                borderColor: '#ffffff',
+                                borderWidth: 3,
+                                hoverOffset: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                            const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                                            return ` ${ctx.label}: ${fmt(ctx.parsed)} Jiwa (${pct}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // 2. Pie Chart Kelompok Usia
+            const ageCtx = document.getElementById('agePieChart');
+            if (ageCtx) {
+                const labels = current.ages.map(a => a.label);
+                const values = current.ages.map(a => a.count);
+                const colors = current.ages.map(a => a.color);
+
+                if (this.age) {
+                    this.age.data.labels = labels;
+                    this.age.data.datasets[0].data = values;
+                    this.age.data.datasets[0].backgroundColor = colors;
+                    this.age.update();
+                } else {
+                    this.age = new Chart(ageCtx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: colors,
+                                borderColor: '#ffffff',
+                                borderWidth: 3,
+                                hoverOffset: 10
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                            const pct = ((ctx.parsed / total) * 100).toFixed(1);
+                                            return ` ${ctx.label}: ${fmt(ctx.parsed)} Jiwa (${pct}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    };
+</script>
+
+<div x-data="{
+    selectedYear: '2026',
+    statsData: {
+        '2026' : {
+            'year' : 2026,
+            'total_population' : 6420,
+            'total_kk' : 1985,
+            'male_population' : 3250,
+            'female_population' : 3170,
+            'ages' : [
+                {'label' : '0 - 5 Tahun (Bayi dan Balita)', 'short' : 'Bayi & Balita (0-5)', 'count' : 540, 'color' : '#06B6D4', 'icon' : '/images/stats/bayi-balita.png'},
+                {'label' : '6 - 12 Tahun (Anak-Anak)', 'short' : 'Anak-Anak (6-12)', 'count' : 780, 'color' : '#10B981', 'icon' : '/images/stats/anak-anak.png'},
+                {'label' : '13 - 17 Tahun (Remaja)', 'short' : 'Remaja (13-17)', 'count' : 690, 'color' : '#F59E0B', 'icon' : '/images/stats/remaja.png'},
+                {'label' : '18 - 58 Tahun (Dewasa)', 'short' : 'Dewasa (18-58)', 'count' : 3760, 'color' : '#064E3B', 'icon' : '/images/stats/dewasa.png'},
+                {'label' : '> 59 Tahun (Lansia)', 'short' : 'Lansia (>59)', 'count' : 650, 'color' : '#6366F1', 'icon' : '/images/stats/lansia.png'},
+            ]
+        },
+        '2025' : {
+            'year' : 2025,
+            'total_population' : 6295,
+            'total_kk' : 1940,
+            'male_population' : 3185,
+            'female_population' : 3110,
+            'ages' : [
+                {'label' : '0 - 5 Tahun (Bayi dan Balita)', 'short' : 'Bayi & Balita (0-5)', 'count' : 525, 'color' : '#06B6D4', 'icon' : '/images/stats/bayi-balita.png'},
+                {'label' : '6 - 12 Tahun (Anak-Anak)', 'short' : 'Anak-Anak (6-12)', 'count' : 770, 'color' : '#10B981', 'icon' : '/images/stats/anak-anak.png'},
+                {'label' : '13 - 17 Tahun (Remaja)', 'short' : 'Remaja (13-17)', 'count' : 680, 'color' : '#F59E0B', 'icon' : '/images/stats/remaja.png'},
+                {'label' : '18 - 58 Tahun (Dewasa)', 'short' : 'Dewasa (18-58)', 'count' : 3685, 'color' : '#064E3B', 'icon' : '/images/stats/dewasa.png'},
+                {'label' : '> 59 Tahun (Lansia)', 'short' : 'Lansia (>59)', 'count' : 635, 'color' : '#6366F1', 'icon' : '/images/stats/lansia.png'},
+            ]
+        }
+    },
+    get current() {
+        return this.statsData[this.selectedYear];
+    },
+    get malePct() {
+        return ((this.current.male_population / this.current.total_population) * 100).toFixed(1);
+    },
+    get femalePct() {
+        return ((this.current.female_population / this.current.total_population) * 100).toFixed(1);
+    },
+    formatNumber(num) {
+        return new Intl.NumberFormat('id-ID').format(num);
+    },
+    initCharts() {
+        this.$nextTick(() => window.cipetirCharts.render(this.current));
+        this.$watch('selectedYear', () => {
+            this.$nextTick(() => window.cipetirCharts.render(this.current));
+        });
+    }
+}" x-init="initCharts()">
+
+    <!-- Header Banner -->
+    <section class="bg-gradient-to-br from-cipetir-dark via-cipetir-green to-cipetir-dark text-white py-12 border-b-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-2 text-xs text-emerald-200 mb-3">
+                    <a href="/" class="hover:text-cipetir-gold">Beranda</a>
+                    <span>/</span>
+                    <span class="text-cipetir-goldLight font-bold">Sensus & Statistik</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Statistik & Sensus Penduduk</h1>
+                <p class="text-sm sm:text-base text-emerald-100 max-w-2xl mt-2">
+                    Rekapitulasi data jumlah penduduk, kepala keluarga, rasio jenis kelamin, dan diagram kelompok usia masyarakat Desa Cipetir.
+                </p>
+            </div>
+
+            <!-- Pilihan Tahun -->
+            <div class="flex items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-gray-700 self-start">
+                <template x-for="year in Object.keys(statsData).reverse()" :key="year">
+                    <button 
+                        @click="selectedYear = year"
+                        :class="selectedYear === year ? 'bg-cipetir-gold text-cipetir-dark font-extrabold' : 'text-gray-300 hover:text-white font-semibold'"
+                        class="px-4 py-2 rounded-lg text-xs sm:text-sm transition"
+                        x-text="'Tahun ' + year"
+                    ></button>
+                </template>
+            </div>
+        </div>
     </section>
-  </main>
-  <footer class="site-footer"><div class="container">Demo portal Desa Cipetir. Data dan layanan pada halaman ini belum resmi.</div></footer>
+
+    <!-- 6 Kartu Ringkasan Populasi -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/laki-laki.png" alt="Laki-laki" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(current.male_population)"></p>
+                    <span class="text-xs font-bold text-gray-500">Laki-laki</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/perempuan.png" alt="Perempuan" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-amber-600" x-text="formatNumber(current.female_population)"></p>
+                    <span class="text-xs font-bold text-gray-500">Perempuan</span>
+                </div>
+            </div>
+            <div class="bg-cipetir-dark text-white p-4 rounded-2xl border-2 border-cipetir-gold shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/total-jiwa-gelap.png" alt="Total Jiwa" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-gold" x-text="formatNumber(current.total_population)"></p>
+                    <span class="text-xs font-bold text-gray-300">Total Jiwa</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/kepala-keluarga.png" alt="Kepala Keluarga" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-dark dark:text-white" x-text="formatNumber(current.total_kk)"></p>
+                    <span class="text-xs font-bold text-gray-500">Kepala Keluarga</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/kedusunan.png" alt="Kedusunan" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-dark dark:text-white">4</p>
+                    <span class="text-xs font-bold text-gray-500">Kedusunan</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center justify-center gap-3 text-left">
+                <img src="/images/stats/rukun-tetangga.png" alt="Rukun Tetangga" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                <div>
+                    <p class="text-2xl font-black text-cipetir-emerald">16</p>
+                    <span class="text-xs font-bold text-gray-500">Rukun Tetangga</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualisasi Pie Chart: Jenis Kelamin & Kelompok Usia -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Pie Chart 1: Komposisi Jenis Kelamin (5 Kolom) -->
+            <div class="lg:col-span-5 bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-cipetir-dark dark:text-white">Komposisi Jenis Kelamin</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Perbandingan populasi laki-laki dan perempuan.</p>
+                </div>
+
+                <!-- Canvas Pie Chart Gender -->
+                <div class="relative h-60 w-full my-6 flex items-center justify-center">
+                    <canvas id="genderPieChart"></canvas>
+                </div>
+
+                <!-- Legenda Detail Gender -->
+                <div class="space-y-2.5 pt-4 border-t border-gray-100 dark:border-gray-700 text-xs">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900">
+                        <div class="flex items-center gap-2.5">
+                            <img src="/images/stats/laki-laki.png" alt="Laki-laki" class="w-7 h-7 rounded-lg object-contain shrink-0">
+                            <span class="font-bold text-cipetir-dark dark:text-gray-200">Laki-laki</span>
+                        </div>
+                        <div class="font-extrabold">
+                            <span class="text-cipetir-green dark:text-cipetir-gold" x-text="formatNumber(current.male_population) + ' Jiwa'"></span>
+                            <span class="text-gray-400 ml-1" x-text="'(' + malePct + '%)'"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900">
+                        <div class="flex items-center gap-2.5">
+                            <img src="/images/stats/perempuan.png" alt="Perempuan" class="w-7 h-7 rounded-lg object-contain shrink-0">
+                            <span class="font-bold text-cipetir-dark dark:text-gray-200">Perempuan</span>
+                        </div>
+                        <div class="font-extrabold">
+                            <span class="text-amber-600 dark:text-cipetir-gold" x-text="formatNumber(current.female_population) + ' Jiwa'"></span>
+                            <span class="text-gray-400 ml-1" x-text="'(' + femalePct + '%)'"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie Chart 2: Distribusi Kelompok Usia (7 Kolom) -->
+            <div class="lg:col-span-7 bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-100 dark:border-gray-700">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-cipetir-dark dark:text-white">Distribusi Kelompok Usia</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">Klasifikasi demografi berdasarkan rentang usia penduduk.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-cipetir-green text-xs font-extrabold" x-text="'Total: ' + formatNumber(current.total_population) + ' Jiwa'"></span>
+                </div>
+
+                <!-- Grid Pie Chart + Legenda 5 Kategori -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto pt-6">
+                    <!-- Canvas Pie Chart Usia -->
+                    <div class="md:col-span-5 relative h-64 w-full flex items-center justify-center">
+                        <canvas id="agePieChart"></canvas>
+                    </div>
+
+                    <!-- Rincian 5 Kategori Usia -->
+                    <div class="md:col-span-7 space-y-2.5">
+                        <template x-for="(age, index) in current.ages" :key="index">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 text-xs">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img :src="age.icon" :alt="age.label" class="w-7 h-7 rounded-lg object-contain shrink-0">
+                                    <span class="font-bold text-cipetir-dark dark:text-gray-200 truncate" x-text="age.label"></span>
+                                </div>
+                                <div class="shrink-0 text-right ml-2">
+                                    <strong class="text-cipetir-dark dark:text-white" x-text="formatNumber(age.count) + ' Jiwa'"></strong>
+                                    <span class="text-[11px] font-bold text-gray-400 block sm:inline sm:ml-1" x-text="'(' + ((age.count / current.total_population) * 100).toFixed(1) + '%)'"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+    </main>
+
+    <!-- FOOTER (4 Kolom + Statistik Pengunjung + Bottom Bar) -->
+    <footer class="bg-cipetir-dark text-gray-300 border-t-4 border-cipetir-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Identitas -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-cipetir-gold text-cipetir-dark font-black flex items-center justify-center text-base">DC</div>
+                    <div>
+                        <span class="block font-extrabold text-white text-base leading-none">Desa Cipetir</span>
+                        <span class="block text-[11px] text-cipetir-gold font-bold uppercase mt-1">CIPETIR • SUKABUMI</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Portal informasi dan layanan digital administrasi pemerintahan desa. Membangun wilayah mandiri, transparan, dan inovatif melalui pemanfaatan teknologi informasi untuk pelayanan masyarakat yang lebih baik.
+                </p>
+            </div>
+
+            <!-- Hubungi Kami -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Hubungi Kami</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li>Jl. Raya Cipetir, Kec. Kadudampit</li>
+                    <li>Kab. Sukabumi, Prov. Jawa Barat 43153</li>
+                    <li>Telp: <span class="text-white font-semibold">(0266) 123-456</span></li>
+                    <li>WA: <a href="https://wa.me/6281234567890" target="_blank" class="text-cipetir-gold hover:underline font-semibold">+62 812-3456-7890 (Chat WA)</a></li>
+                    <li>Email: <span class="text-white">pemdes@cipetir-sukabumi.desa.id</span></li>
+                </ul>
+            </div>
+
+            <!-- Media Sosial & Tautan -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Media Sosial</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                    Ikuti kami untuk mendapatkan update berita, transparansi anggaran, dan kegiatan terbaru Desa Cipetir.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">Instagram</a>
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">Facebook</a>
+                    <a href="#" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-cipetir-gold hover:text-cipetir-dark text-xs font-bold transition">YouTube</a>
+                </div>
+            </div>
+
+            <!-- Statistik Pengunjung -->
+            <div>
+                <h4 class="text-white text-sm font-extrabold uppercase tracking-wider mb-4 border-l-4 border-cipetir-gold pl-3">Statistik Pengunjung</h4>
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Sedang Online</span>
+                        <span class="font-extrabold text-cipetir-gold">1</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Hari Ini</span>
+                        <span class="font-bold text-white">24</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Minggu Ini</span>
+                        <span class="font-bold text-white">148</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Bulan Ini</span>
+                        <span class="font-bold text-white">619</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-gray-800">
+                        <span class="text-gray-400">Tahun Ini</span>
+                        <span class="font-extrabold text-emerald-400">4,914</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-black/60 py-4 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+                <div class="flex gap-3">
+                    <a href="#" class="hover:text-cipetir-gold">Kebijakan Privasi</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-cipetir-gold">Ketentuan Hukum</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-cipetir-gold">Aturan Desa</a>
+                </div>
+                <p>&copy; 2026 <strong class="text-gray-300">DESA CIPETIR KAB. SUKABUMI</strong>. All Rights Reserved.</p>
+                <div class="flex gap-4 font-semibold">
+                    <a href="/" class="hover:text-cipetir-gold">Beranda</a>
+                    <a href="/struktur" class="hover:text-cipetir-gold">Aparatur</a>
+                    <a href="/profil" class="hover:text-cipetir-gold">Berita</a>
+                    <a href="/pengaduan" class="hover:text-cipetir-gold">Lapor</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WIDGETS: Difabel Tools & Chat WA -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5">
+        <!-- Panel Difabel Tools -->
+        <div x-show="a11yOpen" x-cloak x-transition class="bg-white dark:bg-gray-900 text-cipetir-dark dark:text-white rounded-2xl shadow-2xl border-2 border-cipetir-gold p-4 w-64 space-y-2 text-xs">
+            <div class="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
+                <span class="font-extrabold text-cipetir-green dark:text-cipetir-gold uppercase">Difabel Tools</span>
+                <span class="text-[11px] font-bold text-gray-500">Ukuran font: <strong x-text="fontSize + '%'"></strong></span>
+            </div>
+            <button @click="highContrast = !highContrast" :class="highContrast ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Kontras</span><span x-text="highContrast ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="darkMode = !darkMode" :class="darkMode ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Mode Gelap</span><span x-text="darkMode ? 'ON' : 'OFF'"></span>
+            </button>
+            <div class="grid grid-cols-3 gap-1.5">
+                <button @click="fontSize = Math.min(125, fontSize + 5)" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">A+ Perbesar</button>
+                <button @click="fontSize = 100" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">Aa Standar</button>
+                <button @click="fontSize = Math.max(85, fontSize - 5)" class="px-2 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-emerald-100 font-extrabold text-center">A- Perkecil</button>
+            </div>
+            <button @click="highlightLinks = !highlightLinks" :class="highlightLinks ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Stabilo Link</span><span x-text="highlightLinks ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="readingGuide = !readingGuide" :class="readingGuide ? 'bg-cipetir-gold text-cipetir-dark' : 'bg-gray-100 dark:bg-gray-800'" class="w-full text-left px-3 py-2 rounded-lg font-bold flex justify-between">
+                <span>Garis Panduan</span><span x-text="readingGuide ? 'ON' : 'OFF'"></span>
+            </button>
+            <button @click="fontSize = 100; highContrast = false; darkMode = false; highlightLinks = false; readingGuide = false" class="w-full text-center py-1.5 text-red-600 font-extrabold hover:underline">
+                Reset Semua
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button @click="a11yOpen = !a11yOpen" class="bg-cipetir-dark hover:bg-gray-800 text-cipetir-gold border-2 border-cipetir-gold px-3.5 py-2.5 rounded-full shadow-lg font-extrabold text-xs flex items-center gap-1.5 transition">
+                <span>♿ Difabel Tools</span>
+            </button>
+            <a href="https://wa.me/6281234567890" target="_blank" title="Hubungi Kami via WA" class="bg-cipetir-emerald hover:bg-green-600 text-white px-3.5 py-2.5 rounded-full shadow-lg border-2 border-white text-xs font-extrabold transition">
+                Chat WA
+            </a>
+        </div>
+    </div>
+
 </body>
 </html>

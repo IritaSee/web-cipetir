@@ -693,94 +693,247 @@
 
         <!-- SMART INSIGHT PANEL (Tabs: Ringkasan | Grafik | Surat | Artikel) -->
         <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-md">
-            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-gray-100 dark:border-gray-700">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-gray-100 dark:border-gray-700">
                 <div>
-                    <span class="px-2.5 py-1 rounded bg-cipetir-gold text-cipetir-dark text-[11px] font-extrabold uppercase">SMART INSIGHT</span>
-                    <h3 class="text-lg font-extrabold text-cipetir-dark dark:text-white mt-1">Analisis Data Kependudukan & Layanan Desa</h3>
+                    <span class="inline-flex items-center gap-1.5 bg-[#ECFDF5] text-[#064E3B] text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-md">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-6.6 6.6-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1"/></svg>
+                        SMART INSIGHT
+                    </span>
+                    <h3 class="text-lg font-extrabold text-cipetir-dark dark:text-white mt-1.5">Analisis Data Kependudukan &amp; Layanan Desa</h3>
                 </div>
-                <div class="flex flex-wrap gap-1.5 bg-gray-100 dark:bg-gray-900 p-1 rounded-xl">
-                    <button @click="insightTab = 'ringkasan'" :class="insightTab === 'ringkasan' ? 'bg-cipetir-green text-white font-extrabold' : 'text-gray-600 dark:text-gray-300 font-semibold'" class="px-3.5 py-1.5 rounded-lg text-xs transition">Ringkasan</button>
-                    <button @click="insightTab = 'grafik'" :class="insightTab === 'grafik' ? 'bg-cipetir-green text-white font-extrabold' : 'text-gray-600 dark:text-gray-300 font-semibold'" class="px-3.5 py-1.5 rounded-lg text-xs transition">Grafik Usia</button>
-                    <button @click="insightTab = 'surat'" :class="insightTab === 'surat' ? 'bg-cipetir-green text-white font-extrabold' : 'text-gray-600 dark:text-gray-300 font-semibold'" class="px-3.5 py-1.5 rounded-lg text-xs transition">Layanan Surat</button>
-                    <button @click="insightTab = 'artikel'" :class="insightTab === 'artikel' ? 'bg-cipetir-green text-white font-extrabold' : 'text-gray-600 dark:text-gray-300 font-semibold'" class="px-3.5 py-1.5 rounded-lg text-xs transition">Statistik Artikel</button>
+                <div class="inline-flex flex-wrap items-center gap-1.5 bg-gray-100 dark:bg-gray-900 p-1 rounded-xl self-start">
+                    <button @click="insightTab = 'ringkasan'" :class="insightTab === 'ringkasan' ? 'bg-cipetir-green text-white font-extrabold shadow-sm' : 'text-gray-600 dark:text-gray-300 font-semibold hover:text-gray-900'" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        Ringkasan
+                    </button>
+                    <button @click="insightTab = 'grafik'" :class="insightTab === 'grafik' ? 'bg-cipetir-green text-white font-extrabold shadow-sm' : 'text-gray-600 dark:text-gray-300 font-semibold hover:text-gray-900'" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5"/></svg>
+                        Grafik Usia
+                    </button>
+                    <button @click="insightTab = 'surat'" :class="insightTab === 'surat' ? 'bg-cipetir-green text-white font-extrabold shadow-sm' : 'text-gray-600 dark:text-gray-300 font-semibold hover:text-gray-900'" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+                        Layanan Surat
+                    </button>
+                    <button @click="insightTab = 'artikel'" :class="insightTab === 'artikel' ? 'bg-cipetir-green text-white font-extrabold shadow-sm' : 'text-gray-600 dark:text-gray-300 font-semibold hover:text-gray-900'" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                        Statistik Artikel
+                    </button>
                 </div>
             </div>
 
             <!-- TAB 1: RINGKASAN & TABEL PERKEMBANGAN 2 BULAN TERAKHIR -->
-            <div x-show="insightTab === 'ringkasan'" class="space-y-6">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-xl bg-emerald-50 dark:bg-gray-900 border border-emerald-200 dark:border-gray-700">
-                        <span class="text-xs font-bold text-cipetir-green dark:text-cipetir-gold uppercase">Usia Produktif</span>
-                        <p class="text-2xl font-black mt-1">55.9% <span class="text-xs font-semibold text-gray-500">(3.590 Jiwa)</span></p>
-                        <p class="text-[11px] text-gray-500 mt-1">Potensi tenaga kerja lokal & UMKM desa</p>
+            <div x-show="insightTab === 'ringkasan'" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                    <div class="bg-[#F8FAFC] dark:bg-gray-900 border border-slate-200/70 dark:border-gray-700 rounded-xl p-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-[#064E3B] dark:text-cipetir-gold">Usia Produktif</span>
+                            <p class="mt-1.5 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">58,6%</span>
+                                <span class="text-xs font-semibold text-gray-500 tabular-nums">(3.760 Jiwa)</span>
+                            </p>
+                            <p class="text-[11px] text-gray-500 mt-1">Potensi tenaga kerja lokal &amp; UMKM desa</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#064E3B] flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 20.5v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><path d="M12 13.5v4.5"/><path d="M10 13.5l2 2.5 2-2.5"/></svg>
+                        </div>
                     </div>
-                    <div class="p-4 rounded-xl bg-amber-50 dark:bg-gray-900 border border-amber-200 dark:border-gray-700">
-                        <span class="text-xs font-bold text-amber-800 dark:text-cipetir-gold uppercase">Kelompok Lansia</span>
-                        <p class="text-2xl font-black mt-1">12.8% <span class="text-xs font-semibold text-gray-500">(820 Jiwa)</span></p>
-                        <p class="text-[11px] text-gray-500 mt-1">Prioritas program Posbindu & jaminan sosial</p>
+
+                    <div class="bg-[#EEF2FF]/60 dark:bg-gray-900 border border-indigo-200/70 dark:border-gray-700 rounded-xl p-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-[#4338CA] dark:text-cipetir-gold">Kelompok Lansia</span>
+                            <p class="mt-1.5 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">10,1%</span>
+                                <span class="text-xs font-semibold text-gray-500 tabular-nums">(650 Jiwa)</span>
+                            </p>
+                            <p class="text-[11px] text-gray-500 mt-1">Prioritas program Posbindu &amp; jaminan sosial</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#E0E7FF] text-[#6366F1] flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3"/><path d="M7.5 6.5h5"/><path d="M4.5 20.5v-2.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5v2.5"/><path d="M19 20.5v-7a2 2 0 0 0-4 0"/></svg>
+                        </div>
                     </div>
-                    <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
-                        <span class="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Pertumbuhan (Bulan Ini)</span>
-                        <p class="text-2xl font-black text-cipetir-emerald mt-1">+12 Jiwa</p>
-                        <p class="text-[11px] text-gray-500 mt-1">Data mutasi penduduk terverifikasi</p>
+
+                    <div class="bg-[#ECFDF5]/60 dark:bg-gray-900 border border-emerald-200/70 dark:border-gray-700 rounded-xl p-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase text-[#047857] dark:text-cipetir-gold">Pertumbuhan (Bulan Ini)</span>
+                            <p class="mt-1.5 text-2xl font-extrabold text-[#047857] tabular-nums">+12 Jiwa</p>
+                            <p class="text-[11px] text-gray-500 mt-1">Data mutasi penduduk terverifikasi</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#D1FAE5] text-[#047857] flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Tabel Perkembangan Penduduk (2 Bulan Terakhir) -->
                 <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
-                    <table class="w-full text-xs text-left">
-                        <thead class="bg-cipetir-dark text-white font-bold uppercase">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead class="bg-cipetir-dark text-white text-[11px] font-bold tracking-wider uppercase">
                             <tr>
                                 <th class="px-4 py-3">Kategori Mutasi</th>
-                                <th class="px-4 py-3">Bulan Ini (Nov 2026)</th>
-                                <th class="px-4 py-3">Bulan Lalu (Okt 2026)</th>
-                                <th class="px-4 py-3">Perubahan</th>
+                                <th class="px-4 py-3 text-center">Bulan Ini (Nov 2026)</th>
+                                <th class="px-4 py-3 text-center">Bulan Lalu (Okt 2026)</th>
+                                <th class="px-4 py-3 text-right">Perubahan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 dark:divide-gray-700 font-semibold">
-                            <tr><td class="px-4 py-2.5">Kelahiran</td><td class="px-4 py-2.5">14</td><td class="px-4 py-2.5">11</td><td class="px-4 py-2.5 text-cipetir-emerald">+3</td></tr>
-                            <tr><td class="px-4 py-2.5">Kematian</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5 text-cipetir-emerald">-1</td></tr>
-                            <tr><td class="px-4 py-2.5">Penduduk Masuk</td><td class="px-4 py-2.5">6</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5 text-cipetir-emerald">+2</td></tr>
-                            <tr><td class="px-4 py-2.5">Penduduk Pindah</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">3</td><td class="px-4 py-2.5 text-amber-600">+1</td></tr>
-                            <tr class="bg-emerald-50/60 dark:bg-gray-900 font-extrabold"><td class="px-4 py-2.5">Total Pertumbuhan Bersih</td><td class="px-4 py-2.5">+12 Jiwa</td><td class="px-4 py-2.5">+7 Jiwa</td><td class="px-4 py-2.5 text-cipetir-green dark:text-cipetir-gold">+5 Jiwa</td></tr>
+                            <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50/70 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: rgba(6, 182, 212, 0.12); color: #06B6D4;">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.6.6 1.3.9 2 .9s1.4-.3 2-.9"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>
+                                        </span>
+                                        Kelahiran
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-center tabular-nums">14</td>
+                                <td class="px-4 py-3 text-center text-gray-500 tabular-nums">11</td>
+                                <td class="px-4 py-3 text-right font-bold text-[#047857] tabular-nums">+3</td>
+                            </tr>
+                            <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50/70 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                        </span>
+                                        Kematian
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-center tabular-nums">4</td>
+                                <td class="px-4 py-3 text-center text-gray-500 tabular-nums">5</td>
+                                <td class="px-4 py-3 text-right font-bold text-gray-600 tabular-nums">-1</td>
+                            </tr>
+                            <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50/70 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: rgba(16, 185, 129, 0.12); color: #10B981;">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
+                                        </span>
+                                        Penduduk Masuk
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-center tabular-nums">6</td>
+                                <td class="px-4 py-3 text-center text-gray-500 tabular-nums">4</td>
+                                <td class="px-4 py-3 text-right font-bold text-[#047857] tabular-nums">+2</td>
+                            </tr>
+                            <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50/70 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: rgba(245, 158, 11, 0.12); color: #F59E0B;">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M16 11h6"/></svg>
+                                        </span>
+                                        Penduduk Pindah
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-center tabular-nums">4</td>
+                                <td class="px-4 py-3 text-center text-gray-500 tabular-nums">3</td>
+                                <td class="px-4 py-3 text-right font-bold text-[#B45309] tabular-nums">+1</td>
+                            </tr>
+                            <tr class="bg-[#ECFDF5]/60 dark:bg-gray-900 font-bold">
+                                <td class="px-4 py-3 text-[#064E3B] dark:text-cipetir-gold">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg bg-[#064E3B] text-white flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3.5 3.5 0 0 1 0 6.74"/></svg>
+                                        </span>
+                                        Total Pertumbuhan Bersih
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-center text-[#064E3B] dark:text-cipetir-gold tabular-nums">+12 Jiwa</td>
+                                <td class="px-4 py-3 text-center text-gray-600 dark:text-gray-300 tabular-nums">+7 Jiwa</td>
+                                <td class="px-4 py-3 text-right">
+                                    <span class="inline-block bg-[#D1FAE5] text-[#064E3B] px-2.5 py-0.5 rounded-md tabular-nums">+5 Jiwa</span>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- Insight Cepat -->
-                <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border border-gray-200 dark:border-gray-700 space-y-1.5 text-xs text-gray-600 dark:text-gray-300">
-                    <p class="font-extrabold text-cipetir-dark dark:text-cipetir-gold uppercase mb-1">Insight Cepat:</p>
-                    <p>• Pertumbuhan penduduk bulan ini tercatat pertambahan sebesar <strong>12 jiwa</strong>, naik 5 jiwa dari bulan lalu.</p>
-                    <p>• Dominasi usia produktif sebesar <strong>55.9%</strong> merupakan potensi besar bagi tenaga kerja lokal dan pengembangan sektor agrowisata Desa Cipetir.</p>
-                    <p>• Populasi lansia mencapai <strong>12.8% (820 jiwa)</strong>, didukung layanan pemeriksaan rutin di 6 Posyandu/Posbindu desa.</p>
+                <div class="bg-[#F8FAFC] dark:bg-gray-900 border border-slate-200/70 dark:border-gray-700 rounded-xl p-4 flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                    </span>
+                    <div class="text-xs text-gray-600 dark:text-gray-300 space-y-1">
+                        <p class="font-bold text-cipetir-dark dark:text-cipetir-gold uppercase tracking-wider text-[11px]">INSIGHT CEPAT:</p>
+                        <p>&bull; Pertumbuhan penduduk bulan ini tercatat pertambahan sebesar <strong class="text-cipetir-dark dark:text-white">12 jiwa</strong>, naik 5 jiwa dari bulan lalu.</p>
+                        <p>&bull; Dominasi usia dewasa produktif (18&ndash;58 tahun) sebesar <strong class="text-cipetir-dark dark:text-white">58,6%</strong> menjadi motor penggerak UMKM dan agrowisata Desa Cipetir.</p>
+                        <p>&bull; Populasi lansia mencapai <strong class="text-cipetir-dark dark:text-white">10,1% (650 jiwa)</strong>, didukung layanan pemeriksaan rutin di 6 Posyandu/Posbindu desa.</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- TAB 2: DISTRIBUSI USIA PENDUDUK -->
-            <div x-show="insightTab === 'grafik'" x-cloak class="space-y-4">
-                <h4 class="text-sm font-extrabold">Distribusi Usia Penduduk Desa Cipetir</h4>
-                @php
-                    $usiaBars = [
-                        ['label' => '0 - 5 Tahun (Balita)', 'val' => 540, 'pct' => 35],
-                        ['label' => '6 - 12 Tahun (Anak)', 'val' => 780, 'pct' => 50],
-                        ['label' => '13 - 17 Tahun (Remaja)', 'val' => 690, 'pct' => 45],
-                        ['label' => '18 - 25 Tahun (Pemuda)', 'val' => 920, 'pct' => 60],
-                        ['label' => '26 - 40 Tahun (Produktif Awal)', 'val' => 1540, 'pct' => 100],
-                        ['label' => '41 - 54 Tahun (Produktif Akhir)', 'val' => 1130, 'pct' => 73],
-                        ['label' => '55+ Tahun (Lansia)', 'val' => 820, 'pct' => 53],
-                    ];
-                @endphp
-                @foreach($usiaBars as $ub)
-                <div>
-                    <div class="flex justify-between text-xs font-bold mb-1">
-                        <span>{{ $ub['label'] }}</span>
-                        <span class="text-cipetir-green dark:text-cipetir-gold">{{ number_format($ub['val'], 0, ',', '.') }} Jiwa</span>
+            <!-- TAB 2: DISTRIBUSI USIA PENDUDUK (DONUT CHART) -->
+            <div x-show="insightTab === 'grafik'" x-cloak class="space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h4 class="text-base font-bold text-cipetir-dark dark:text-white">Distribusi Usia Penduduk Desa Cipetir</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Klasifikasi demografi 5 kelompok usia sesuai data Sensus Desa Cipetir.</p>
                     </div>
-                    <div class="w-full bg-gray-100 dark:bg-gray-700 h-3 rounded-full overflow-hidden">
-                        <div class="bg-gradient-to-r from-cipetir-green to-cipetir-gold h-3 rounded-full" style="width: {{ $ub['pct'] }}%"></div>
+                    <span class="inline-flex items-center gap-1.5 bg-[#ECFDF5] text-[#064E3B] text-xs font-bold px-3 py-1.5 rounded-full tabular-nums">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3.5 3.5 0 0 1 0 6.74"/></svg>
+                        Total: 6.420 Jiwa
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-56 h-56">
+                            <svg viewBox="0 0 220 220" class="w-full h-full" role="img" aria-label="Donut Chart Distribusi Usia Penduduk">
+                                <path d="M110,110 L110,10 A100,100 0 0,1 160.41,23.62 Z" fill="#06B6D4" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                                <path d="M110,110 L160.41,23.62 A100,100 0 0,1 206.13,82.45 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                                <path d="M110,110 L206.13,82.45 A100,100 0 0,1 202.25,148.61 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                                <path d="M110,110 L202.25,148.61 A100,100 0 1,1 50.59,29.56 Z" fill="#064E3B" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                                <path d="M110,110 L50.59,29.56 A100,100 0 0,1 110,10 Z" fill="#6366F1" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+                                <circle cx="110" cy="110" r="56" fill="#FFFFFF" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                                <span class="text-2xl font-extrabold text-[#0F172A] tabular-nums leading-none">6.420</span>
+                                <span class="text-[11px] font-semibold text-slate-500 mt-1">Total Jiwa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-3 rounded-full bg-[#06B6D4] shrink-0"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">0 &ndash; 5 Tahun (Bayi dan Balita)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">540 Jiwa <span class="font-medium text-slate-500">(8,4%)</span></div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-3 rounded-full bg-[#10B981] shrink-0"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">6 &ndash; 12 Tahun (Anak-Anak)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">780 Jiwa <span class="font-medium text-slate-500">(12,1%)</span></div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-3 rounded-full bg-[#F59E0B] shrink-0"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">13 &ndash; 17 Tahun (Remaja)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">690 Jiwa <span class="font-medium text-slate-500">(10,7%)</span></div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-3 rounded-full bg-[#064E3B] shrink-0"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">18 &ndash; 58 Tahun (Dewasa)</span>
+                            </div>
+                            <div class="text-xs font-bold text-[#064E3B] dark:text-cipetir-gold tabular-nums shrink-0">3.760 Jiwa <span class="font-medium text-slate-500">(58,6%)</span></div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-3 rounded-full bg-[#6366F1] shrink-0"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">&gt; 59 Tahun (Lansia)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">650 Jiwa <span class="font-medium text-slate-500">(10,1%)</span></div>
+                        </div>
                     </div>
                 </div>
-                @endforeach
             </div>
 
             <!-- TAB 3: PERKEMBANGAN LAYANAN SURAT -->
