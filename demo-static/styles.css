@@ -64,6 +64,16 @@ h3 { font-size: 1.08rem; line-height: 1.3; }
 .age-list div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #b9c9bf; }
 .age-list div:last-child { border-bottom: 0; }
 .age-list dd { margin: 0; font-weight: 700; text-align: right; }
+.metric-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.metric-icon { width: 3rem; height: 3rem; object-fit: contain; border-radius: .75rem; flex-shrink: 0; }
+.age-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 1rem; }
+.age-card { background: white; border: 1px solid #d1ddd6; border-radius: .75rem; padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.age-card h3 { color: #374151; font-size: .875rem; font-weight: 600; margin: 0; }
+.age-card strong { display: block; font-size: 1.65rem; font-weight: 800; color: #064e3b; margin-top: .35rem; }
+.age-badge { display: inline-block; margin-top: .6rem; padding: .2rem .6rem; border-radius: .375rem; background: #d1fae5; color: #065f46; font-size: .72rem; font-weight: 700; }
+.age-icon-wrap { display: flex; flex-direction: column; align-items: center; gap: .35rem; flex-shrink: 0; }
+.age-icon-wrap img { width: 3.25rem; height: 3.25rem; object-fit: contain; border-radius: .75rem; }
+.age-pct { font-size: .75rem; font-weight: 700; color: #6b7280; }
 label { display: block; font-weight: 700; margin: 1rem 0 .4rem; }
 input, select { font: inherit; color: #17211d; background: white; border: 1px solid #40564a; border-radius: .4rem; min-height: 44px; padding: .6rem .75rem; }
 input[type="search"] { width: min(100%, 36rem); }
