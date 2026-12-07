@@ -274,19 +274,6 @@
     </section>
 
     <!-- 5. APARATUR DESA CIPETIR ("Geser & ketuk foto untuk detail" + Modal Detail) -->
-    @php
-        $aparaturList = [
-            ['name' => 'H. ENDANG SURYANA, S.IP.', 'role' => 'Kepala Desa', 'group' => 'Pemerintahan', 'nip' => 'Periode 2024 - 2032', 'tugas' => 'Memimpin penyelenggaraan Pemerintahan Desa, pelaksanaan pembangunan, pembinaan kemasyarakatan, dan pemberdayaan masyarakat.'],
-            ['name' => 'DEDEN KURNIAWAN, S.Pd.', 'role' => 'Sekretaris Desa', 'group' => 'Pemerintahan', 'nip' => 'Sekretariat Desa', 'tugas' => 'Membantu Kepala Desa dalam bidang administrasi pemerintahan, perencanaan program, dan koordinasi perangkat desa.'],
-            ['name' => 'SITI AMINAH, A.Md.', 'role' => 'Kaur Keuangan', 'group' => 'Pemerintahan', 'nip' => 'Urusan Keuangan', 'tugas' => 'Melaksanakan fungsi kebendaharaan, pengelolaan APBDes, verifikasi administrasi keuangan, dan pelaporan realisasi anggaran.'],
-            ['name' => 'NENG LILIS SURYANI', 'role' => 'Kasi Pelayanan', 'group' => 'Pemerintahan', 'nip' => 'Seksi Pelayanan', 'tugas' => 'Melaksanakan penyuluhan dan motivasi terhadap pelaksanaan hak dan kewajiban masyarakat serta pelayanan surat administrasi.'],
-            ['name' => 'UJANG SUPRIATNA', 'role' => 'Kasi Pemerintahan', 'group' => 'Pemerintahan', 'nip' => 'Seksi Pemerintahan', 'tugas' => 'Menyusun rancangan regulasi desa, pembinaan masalah pertanahan, kependudukan, dan ketertiban wilayah.'],
-            ['name' => 'ASEP HIDAYATULLAH', 'role' => 'Kaur Perencanaan', 'group' => 'Pemerintahan', 'nip' => 'Urusan Perencanaan', 'tugas' => 'Mengkoordinasikan urusan perencanaan pembangunan desa (RPJMDes, RKPDes) dan inventarisasi data pembangunan.'],
-            ['name' => 'CECEP FIRMANSYAH', 'role' => 'Kasi Kesejahteraan', 'group' => 'Pemerintahan', 'nip' => 'Seksi Kesejahteraan', 'tugas' => 'Melaksanakan pembangunan sarana prasarana perdesaan, bidang pendidikan, kesehatan, dan pemberdayaan ekonomi.'],
-            ['name' => 'USEP SAEPUDIN', 'role' => 'Kepala Dusun I', 'group' => 'Pemerintahan', 'nip' => 'Wilayah Cipetir Kulon', 'tugas' => 'Membantu Kepala Desa dalam pelaksanaan tugas kewilayahan di Kedusunan Cipetir Kulon.'],
-        ];
-    @endphp
-
     <section x-data="{
         slideLeft() { this.$refs.aparaturRow.scrollBy({ left: -260, behavior: 'smooth' }); },
         slideRight() { this.$refs.aparaturRow.scrollBy({ left: 260, behavior: 'smooth' }); }
@@ -602,14 +589,6 @@
                         </a>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        @php
-                            $produkLapak = [
-                                ['name' => 'Gula Aren Semut 500g', 'price' => 'Rp 25.000', 'img' => 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80'],
-                                ['name' => 'Sayuran Segar Paket', 'price' => 'Rp 15.000', 'img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80'],
-                                ['name' => 'Keripik Singkong Pedas', 'price' => 'Rp 12.000', 'img' => 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80'],
-                                ['name' => 'Tiket Agrowisata Desa', 'price' => 'Rp 20.000', 'img' => 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80'],
-                            ];
-                        @endphp
                         @foreach($produkLapak as $pr)
                         <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
                             <div>

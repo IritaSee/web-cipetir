@@ -3,38 +3,6 @@
 @section('title', 'Statistik & Sensus Penduduk - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
-@php
-    $statsData = [
-        '2026' => [
-            'year' => 2026,
-            'total_population' => 6420,
-            'total_kk' => 1985,
-            'male_population' => 3250,
-            'female_population' => 3170,
-            'ages' => [
-                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 540, 'color' => '#06B6D4', 'icon' => asset('images/stats/bayi-balita.png')],
-                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 780, 'color' => '#10B981', 'icon' => asset('images/stats/anak-anak.png')],
-                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 690, 'color' => '#F59E0B', 'icon' => asset('images/stats/remaja.png')],
-                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3760, 'color' => '#064E3B', 'icon' => asset('images/stats/dewasa.png')],
-                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 650, 'color' => '#6366F1', 'icon' => asset('images/stats/lansia.png')],
-            ]
-        ],
-        '2025' => [
-            'year' => 2025,
-            'total_population' => 6295,
-            'total_kk' => 1940,
-            'male_population' => 3185,
-            'female_population' => 3110,
-            'ages' => [
-                ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'short' => 'Bayi & Balita (0-5)', 'count' => 525, 'color' => '#06B6D4', 'icon' => asset('images/stats/bayi-balita.png')],
-                ['label' => '6 - 12 Tahun (Anak-Anak)', 'short' => 'Anak-Anak (6-12)', 'count' => 770, 'color' => '#10B981', 'icon' => asset('images/stats/anak-anak.png')],
-                ['label' => '13 - 17 Tahun (Remaja)', 'short' => 'Remaja (13-17)', 'count' => 680, 'color' => '#F59E0B', 'icon' => asset('images/stats/remaja.png')],
-                ['label' => '18 - 58 Tahun (Dewasa)', 'short' => 'Dewasa (18-58)', 'count' => 3685, 'color' => '#064E3B', 'icon' => asset('images/stats/dewasa.png')],
-                ['label' => '> 59 Tahun (Lansia)', 'short' => 'Lansia (>59)', 'count' => 635, 'color' => '#6366F1', 'icon' => asset('images/stats/lansia.png')],
-            ]
-        ]
-    ];
-@endphp
 
 <!-- Chart.js CDN -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>

@@ -3,52 +3,6 @@
 @section('title', 'Galeri Kegiatan - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
-@php
-    $galleries = [
-        [
-            'id' => 1,
-            'title' => 'Panen Raya Sayuran Kelompok Tani Mukti',
-            'caption' => 'Kegiatan panen bersama hasil pertanian hortikultura warga Desa Cipetir di kawasan kaki Gunung Gede Pangrango.',
-            'media_url' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Pertanian & UMKM',
-        ],
-        [
-            'id' => 2,
-            'title' => 'Pengecoran Jalan Lingkungan RW 02',
-            'caption' => 'Gotong royong warga dan tim pelaksana kegiatan desa dalam pembangunan rabat beton jalan penghubung Kp. Babakan.',
-            'media_url' => 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Pembangunan',
-        ],
-        [
-            'id' => 3,
-            'title' => 'Musyawarah Perencanaan Pembangunan Desa',
-            'caption' => 'Rapat koordinasi perangkat desa bersama BPD, LPM, dan tokoh masyarakat di Aula Kantor Desa Cipetir.',
-            'media_url' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Pemerintahan',
-        ],
-        [
-            'id' => 4,
-            'title' => 'Pelayanan Posyandu & Pemeriksaan Balita',
-            'caption' => 'Kader Posyandu Melati Desa Cipetir melakukan penimbangan berat badan dan pengukuran tinggi balita secara berkala.',
-            'media_url' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Sosial & Kesehatan',
-        ],
-        [
-            'id' => 5,
-            'title' => 'Panorama Pagi Wilayah Kadudampit',
-            'caption' => 'Suasana asri perbukitan hijau Desa Cipetir di pagi hari yang menjadi daya tarik agrowisata alam.',
-            'media_url' => 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Wisata Alam',
-        ],
-        [
-            'id' => 6,
-            'title' => 'Bazar Produk Olahan Lokal UMKM',
-            'caption' => 'Pameran aneka olahan pangan lokal dan gula aren semut khas Desa Cipetir.',
-            'media_url' => 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80',
-            'album_category' => 'Pertanian & UMKM',
-        ],
-    ];
-@endphp
 
 <div x-data="{
     selectedAlbum: 'Semua',

@@ -3,64 +3,6 @@
 @section('title', 'Profil, Berita & Laporan Desa - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
-@php
-    $pages = [
-        [
-            'id' => 1,
-            'category' => 'Berita Desa',
-            'title' => 'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) TA 2027',
-            'body' => 'Pemerintah Desa Cipetir bersama BPD, tokoh masyarakat, dan perwakilan ketua RT/RW menggelar Musrenbangdes untuk menyepakati skala prioritas pembangunan infrastruktur jalan lingkungan, rehabilitasi saluran irigasi pertanian, serta penguatan permodalan BUMDes dan UMKM lokal.',
-            'header_img' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '25 Nov 2026',
-            'location' => 'Aula Kantor Desa Cipetir',
-        ],
-        [
-            'id' => 2,
-            'category' => 'Laporan Kegiatan',
-            'title' => 'Kerja Bakti Perbaikan Gorong-Gorong & Saluran Drainase Lingkungan',
-            'body' => 'Kegiatan gotong royong warga bersama Ketua RT 002/RW 01 dan perangkat kewilayahan dalam membersihkan sendimentasi lumpur serta memperbaiki dinding gorong-gorong agar aliran air hujan lancar dan tidak meluap ke jalan lingkungan kampung.',
-            'header_img' => null,
-            'event_date' => '28 Nov 2026',
-            'location' => 'RT 002 / RW 01 Kp. Babakan',
-        ],
-        [
-            'id' => 3,
-            'category' => 'Berita Desa',
-            'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa',
-            'body' => 'Pemerintah Desa Cipetir resmi meluncurkan portal informasi dan layanan daring untuk mempermudah masyarakat mengecek persyaratan surat administrasi, memantau realisasi APBDes secara transparan, dan menyampaikan aduan melalui sistem kode tiket.',
-            'header_img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '20 Nov 2026',
-            'location' => 'Kantor Desa Cipetir',
-        ],
-        [
-            'id' => 4,
-            'category' => 'Laporan Kegiatan',
-            'title' => 'Ronda Malam & Siskamling Terpadu Bersama Karang Taruna Tunas Cipetir',
-            'body' => 'Pelaksanaan patroli keamanan lingkungan rutin malam hari oleh jajaran Kepala Dusun II, pengurus RW, dan anggota Karang Taruna untuk menjaga kondusivitas wilayah serta mendata tamu wajib lapor 1x24 jam di permukiman warga.',
-            'header_img' => null,
-            'event_date' => '21 Nov 2026',
-            'location' => 'Dusun II Cipetir Wetan',
-        ],
-        [
-            'id' => 5,
-            'category' => 'Berita Desa',
-            'title' => 'Panen Raya Sayuran Hortikultura Kelompok Tani Mukti di Lereng Kadudampit',
-            'body' => 'Hasil panen cabai merah keriting, tomat, dan buncis warga Desa Cipetir mengalami peningkatan kualitas setelah selesainya perbaikan saluran irigasi pertanian sepanjang 35 hektare lahan sawah dan ladang.',
-            'header_img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
-            'event_date' => '15 Nov 2026',
-            'location' => 'Kedusunan Cipetir Wetan',
-        ],
-        [
-            'id' => 6,
-            'category' => 'Pengumuman',
-            'title' => 'Jadwal Pelayanan Posyandu Balita & Pemeriksaan Kesehatan Lansia Rutin',
-            'body' => 'Diberitahukan kepada seluruh warga Desa Cipetir agar membawa buku KIA pada pelaksanaan Posyandu bulanan yang disertai pemberian makanan tambahan (PMT) bergizi, pengukuran tumbuh kembang balita, serta cek tekanan darah gratis bagi lansia.',
-            'header_img' => null,
-            'event_date' => '14 Nov 2026',
-            'location' => 'Posyandu Melati 1 - 6 Desa Cipetir',
-        ],
-    ];
-@endphp
 
 <div x-data="{
     selectedCategory: 'Semua',
