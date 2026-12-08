@@ -105,7 +105,7 @@
 </script>
 
 <div x-data="{
-    selectedYear: '2026',
+    selectedYear: @js($defaultPeriod),
     statsData: @js($statsData),
     get current() {
         return this.statsData[this.selectedYear];
@@ -142,14 +142,14 @@
                 </p>
             </div>
 
-            <!-- Pilihan Tahun -->
-            <div class="flex items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-gray-700 self-start">
-                <template x-for="year in Object.keys(statsData).reverse()" :key="year">
+            <!-- Pilihan Periode -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-cipetir-dark/70 p-1.5 rounded-xl border border-gray-700 self-start">
+                <template x-for="periodKey in Object.keys(statsData)" :key="periodKey">
                     <button 
-                        @click="selectedYear = year"
-                        :class="selectedYear === year ? 'bg-cipetir-gold text-cipetir-dark font-extrabold' : 'text-gray-300 hover:text-white font-semibold'"
+                        @click="selectedYear = periodKey"
+                        :class="selectedYear === periodKey ? 'bg-cipetir-gold text-cipetir-dark font-extrabold' : 'text-gray-300 hover:text-white font-semibold'"
                         class="px-4 py-2 rounded-lg text-xs sm:text-sm transition"
-                        x-text="'Tahun ' + year"
+                        x-text="statsData[periodKey].period_label"
                     ></button>
                 </template>
             </div>

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
     'year',
+    'month',
     'total_population',
     'total_kk',
     'male_population',
@@ -28,6 +29,7 @@ class Stat extends Model
     {
         return [
             'year' => 'integer',
+            'month' => 'integer',
             'total_population' => 'integer',
             'total_kk' => 'integer',
             'male_population' => 'integer',

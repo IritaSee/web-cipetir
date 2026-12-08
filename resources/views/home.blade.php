@@ -354,65 +354,6 @@
     </section>
 
     <!-- 7. BERITA & LAPORAN KEGIATAN DESA (Terpadu: Card Bergambar & Tanpa Gambar) -->
-    @php
-        $kabarLaporan = [
-            [
-                'id' => 1,
-                'category' => 'Berita Desa',
-                'date' => '25 Nov 2026',
-                'location' => 'Aula Kantor Desa Cipetir',
-                'title' => 'Musrenbangdes Desa Cipetir Tetapkan Prioritas Infrastruktur Pertanian TA 2027',
-                'excerpt' => 'Pemerintah Desa bersama BPD, ketua RT/RW, dan tokoh masyarakat menyepakati peningkatan jalan usaha tani serta rehabilitasi saluran irigasi untuk mendukung produktivitas pertanian warga.',
-                'header_img' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',
-            ],
-            [
-                'id' => 2,
-                'category' => 'Laporan Kegiatan',
-                'date' => '28 Nov 2026',
-                'location' => 'RT 002 / RW 01 Kp. Babakan',
-                'title' => 'Kerja Bakti Perbaikan Gorong-Gorong & Saluran Drainase Lingkungan',
-                'excerpt' => 'Kegiatan gotong royong warga bersama Ketua RT 002/RW 01 dan perangkat kewilayahan dalam membersihkan sendimentasi lumpur serta memperbaiki dinding gorong-gorong agar aliran air hujan lancar dan tidak meluap ke jalan lingkungan kampung.',
-                'header_img' => null,
-            ],
-            [
-                'id' => 3,
-                'category' => 'Berita Desa',
-                'date' => '20 Nov 2026',
-                'location' => 'Kantor Desa Cipetir',
-                'title' => 'Digitalisasi Pelayanan Surat & Keterbukaan APBDes Melalui Portal Resmi Desa',
-                'excerpt' => 'Pemanfaatan portal digital resmi Desa Cipetir mempermudah warga mengecek persyaratan administrasi kependudukan, memantau realisasi anggaran, dan melacak tiket pengaduan.',
-                'header_img' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
-            ],
-            [
-                'id' => 4,
-                'category' => 'Laporan Kegiatan',
-                'date' => '21 Nov 2026',
-                'location' => 'Dusun II Cipetir Wetan',
-                'title' => 'Ronda Malam & Siskamling Terpadu Bersama Karang Taruna Tunas Cipetir',
-                'excerpt' => 'Pelaksanaan patroli keamanan lingkungan rutin malam hari oleh jajaran Kepala Dusun II, pengurus RW, dan anggota Karang Taruna untuk menjaga kondusivitas wilayah serta mendata tamu wajib lapor 1x24 jam di permukiman warga.',
-                'header_img' => null,
-            ],
-            [
-                'id' => 5,
-                'category' => 'Berita Desa',
-                'date' => '15 Nov 2026',
-                'location' => 'Kedusunan Cipetir Wetan',
-                'title' => 'Panen Raya Sayuran Hortikultura Kelompok Tani Mukti di Lereng Kadudampit',
-                'excerpt' => 'Hasil panen cabai merah, tomat, dan buncis warga Desa Cipetir mengalami peningkatan kualitas setelah selesainya perbaikan saluran irigasi pertanian.',
-                'header_img' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
-            ],
-            [
-                'id' => 6,
-                'category' => 'Pengumuman',
-                'date' => '14 Nov 2026',
-                'location' => 'Posyandu Melati 1 - 6',
-                'title' => 'Jadwal Pelayanan Posyandu Balita & Pemeriksaan Kesehatan Lansia Rutin',
-                'excerpt' => 'Diberitahukan kepada seluruh warga Desa Cipetir agar membawa buku KIA pada pelaksanaan Posyandu bulanan yang disertai pemberian makanan tambahan (PMT) bergizi, pengukuran tumbuh kembang balita, serta cek tekanan darah gratis bagi lansia.',
-                'header_img' => null,
-            ],
-        ];
-    @endphp
-
     <section id="kabar-laporan" x-data="{
         activePostTab: 'Semua',
         posts: @js($kabarLaporan),
@@ -645,28 +586,28 @@
         <!-- Baris 6 Angka Utama -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-sm">
-                <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">3.250</p>
+                <p class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">{{ number_format($latestStat?->male_population ?? 0, 0, ',', '.') }}</p>
                 <span class="text-xs font-bold text-gray-500">Laki-laki</span>
             </div>
             <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-sm">
-                <p class="text-2xl font-black text-amber-600">3.170</p>
+                <p class="text-2xl font-black text-amber-600">{{ number_format($latestStat?->female_population ?? 0, 0, ',', '.') }}</p>
                 <span class="text-xs font-bold text-gray-500">Perempuan</span>
             </div>
             <div class="bg-cipetir-dark text-white p-4 rounded-2xl border-2 border-cipetir-gold text-center shadow-sm">
-                <p class="text-2xl font-black text-cipetir-gold">6.420</p>
+                <p class="text-2xl font-black text-cipetir-gold">{{ number_format($latestStat?->total_population ?? 0, 0, ',', '.') }}</p>
                 <span class="text-xs font-bold text-gray-300">Total Jiwa</span>
             </div>
             <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-sm">
-                <p class="text-2xl font-black text-cipetir-dark dark:text-white">1.985</p>
+                <p class="text-2xl font-black text-cipetir-dark dark:text-white">{{ number_format($latestStat?->total_kk ?? 0, 0, ',', '.') }}</p>
                 <span class="text-xs font-bold text-gray-500">Kepala Keluarga</span>
             </div>
             <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-sm">
-                <p class="text-2xl font-black text-cipetir-dark dark:text-white">4</p>
+                <p class="text-2xl font-black text-cipetir-dark dark:text-white">{{ $latestStat?->total_dusun ?? 0 }}</p>
                 <span class="text-xs font-bold text-gray-500">Dusun</span>
             </div>
             <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 text-center shadow-sm">
-                <p class="text-2xl font-black text-cipetir-emerald">+18</p>
-                <span class="text-xs font-bold text-gray-500">Pertumbuhan</span>
+                <p class="text-2xl font-black text-cipetir-emerald">{{ $latestStat?->total_rt ?? 0 }}</p>
+                <span class="text-xs font-bold text-gray-500">Rukun Tetangga</span>
             </div>
         </div>
 
@@ -701,14 +642,21 @@
             </div>
 
             <!-- TAB 1: RINGKASAN & TABEL PERKEMBANGAN 2 BULAN TERAKHIR -->
+            @php
+                $totalPop = $latestStat?->total_population ?? 0;
+                $prodCount = $latestStat?->age_18_58 ?? 0;
+                $lansiaCount = $latestStat?->age_59_plus ?? 0;
+                $prodPct = $totalPop > 0 ? number_format(($prodCount / $totalPop) * 100, 1, ',', '.') : '0,0';
+                $lansiaPct = $totalPop > 0 ? number_format(($lansiaCount / $totalPop) * 100, 1, ',', '.') : '0,0';
+            @endphp
             <div x-show="insightTab === 'ringkasan'" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
                     <div class="bg-[#F8FAFC] dark:bg-gray-900 border border-slate-200/70 dark:border-gray-700 rounded-xl p-4 flex items-start justify-between gap-3">
                         <div>
                             <span class="text-[11px] font-bold tracking-wider uppercase text-[#064E3B] dark:text-cipetir-gold">Usia Produktif</span>
                             <p class="mt-1.5 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">58,6%</span>
-                                <span class="text-xs font-semibold text-gray-500 tabular-nums">(3.760 Jiwa)</span>
+                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">{{ $prodPct }}%</span>
+                                <span class="text-xs font-semibold text-gray-500 tabular-nums">({{ number_format($prodCount, 0, ',', '.') }} Jiwa)</span>
                             </p>
                             <p class="text-[11px] text-gray-500 mt-1">Potensi tenaga kerja lokal &amp; UMKM desa</p>
                         </div>
@@ -721,8 +669,8 @@
                         <div>
                             <span class="text-[11px] font-bold tracking-wider uppercase text-[#4338CA] dark:text-cipetir-gold">Kelompok Lansia</span>
                             <p class="mt-1.5 flex items-baseline gap-1.5">
-                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">10,1%</span>
-                                <span class="text-xs font-semibold text-gray-500 tabular-nums">(650 Jiwa)</span>
+                                <span class="text-2xl font-extrabold text-cipetir-dark dark:text-white tabular-nums">{{ $lansiaPct }}%</span>
+                                <span class="text-xs font-semibold text-gray-500 tabular-nums">({{ number_format($lansiaCount, 0, ',', '.') }} Jiwa)</span>
                             </p>
                             <p class="text-[11px] text-gray-500 mt-1">Prioritas program Posbindu &amp; jaminan sosial</p>
                         </div>
@@ -849,7 +797,7 @@
                     </div>
                     <span class="inline-flex items-center gap-1.5 bg-[#ECFDF5] text-[#064E3B] text-xs font-bold px-3 py-1.5 rounded-full tabular-nums">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3.5 3.5 0 0 1 0 6.74"/></svg>
-                        Total: 6.420 Jiwa
+                        Total: {{ number_format($latestStat?->total_population ?? 0, 0, ',', '.') }} Jiwa
                     </span>
                 </div>
 
@@ -865,74 +813,50 @@
                                 <circle cx="110" cy="110" r="56" fill="#FFFFFF" />
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                                <span class="text-2xl font-extrabold text-[#0F172A] tabular-nums leading-none">6.420</span>
+                                <span class="text-2xl font-extrabold text-[#0F172A] tabular-nums leading-none">{{ number_format($latestStat?->total_population ?? 0, 0, ',', '.') }}</span>
                                 <span class="text-[11px] font-semibold text-slate-500 mt-1">Total Jiwa</span>
                             </div>
                         </div>
                     </div>
 
+                    @php
+                        $homeAges = [
+                            ['label' => '0 - 5 Tahun (Bayi dan Balita)', 'val' => $latestStat?->age_0_5 ?? 0, 'color' => '#06B6D4'],
+                            ['label' => '6 - 12 Tahun (Anak-Anak)', 'val' => $latestStat?->age_6_12 ?? 0, 'color' => '#10B981'],
+                            ['label' => '13 - 17 Tahun (Remaja)', 'val' => $latestStat?->age_13_17 ?? 0, 'color' => '#F59E0B'],
+                            ['label' => '18 - 58 Tahun (Dewasa)', 'val' => $latestStat?->age_18_58 ?? 0, 'color' => '#064E3B'],
+                            ['label' => '> 59 Tahun (Lansia)', 'val' => $latestStat?->age_59_plus ?? 0, 'color' => '#6366F1'],
+                        ];
+                    @endphp
                     <div class="lg:col-span-7 space-y-2.5">
+                        @foreach($homeAges as $ha)
+                        @php $haPct = $totalPop > 0 ? number_format(($ha['val'] / $totalPop) * 100, 1, ',', '.') : '0,0'; @endphp
                         <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
                             <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-3 h-3 rounded-full bg-[#06B6D4] shrink-0"></span>
-                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">0 &ndash; 5 Tahun (Bayi dan Balita)</span>
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: {{ $ha['color'] }}"></span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">{{ $ha['label'] }}</span>
                             </div>
-                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">540 Jiwa <span class="font-medium text-slate-500">(8,4%)</span></div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">{{ number_format($ha['val'], 0, ',', '.') }} Jiwa <span class="font-medium text-slate-500">({{ $haPct }}%)</span></div>
                         </div>
-
-                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-3 h-3 rounded-full bg-[#10B981] shrink-0"></span>
-                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">6 &ndash; 12 Tahun (Anak-Anak)</span>
-                            </div>
-                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">780 Jiwa <span class="font-medium text-slate-500">(12,1%)</span></div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-3 h-3 rounded-full bg-[#F59E0B] shrink-0"></span>
-                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">13 &ndash; 17 Tahun (Remaja)</span>
-                            </div>
-                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">690 Jiwa <span class="font-medium text-slate-500">(10,7%)</span></div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-3 h-3 rounded-full bg-[#064E3B] shrink-0"></span>
-                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">18 &ndash; 58 Tahun (Dewasa)</span>
-                            </div>
-                            <div class="text-xs font-bold text-[#064E3B] dark:text-cipetir-gold tabular-nums shrink-0">3.760 Jiwa <span class="font-medium text-slate-500">(58,6%)</span></div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-gray-900 border border-slate-100 dark:border-gray-700 rounded-xl px-4 py-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-3 h-3 rounded-full bg-[#6366F1] shrink-0"></span>
-                                <span class="text-xs font-semibold text-slate-700 dark:text-gray-200 truncate">&gt; 59 Tahun (Lansia)</span>
-                            </div>
-                            <div class="text-xs font-bold text-slate-800 dark:text-white tabular-nums shrink-0">650 Jiwa <span class="font-medium text-slate-500">(10,1%)</span></div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
 
             <!-- TAB 3: PERKEMBANGAN LAYANAN SURAT -->
             <div x-show="insightTab === 'surat'" x-cloak class="space-y-4">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-center">
-                        <span class="text-xs text-gray-500 block">Hari Ini</span>
-                        <strong class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">4 Surat</strong>
+                        <span class="text-xs text-gray-500 block">Total Jenis Layanan</span>
+                        <strong class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">{{ $serviceStats['total'] }} Layanan</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-center">
-                        <span class="text-xs text-gray-500 block">Minggu Ini</span>
-                        <strong class="text-2xl font-black">19 Surat</strong>
-                    </div>
-                    <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-center">
-                        <span class="text-xs text-gray-500 block">Bulan Ini</span>
-                        <strong class="text-2xl font-black">84 Surat</strong>
+                        <span class="text-xs text-gray-500 block">Formulir Siap Unduh</span>
+                        <strong class="text-2xl font-black">{{ $serviceStats['downloadable'] }} Formulir</strong>
                     </div>
                     <div class="p-4 rounded-xl bg-cipetir-dark text-white text-center">
-                        <span class="text-xs text-cipetir-gold block">Total Tahun Ini</span>
-                        <strong class="text-2xl font-black">942 Surat</strong>
+                        <span class="text-xs text-cipetir-gold block">Layanan Gratis</span>
+                        <strong class="text-2xl font-black">{{ $serviceStats['free'] }} Layanan</strong>
                     </div>
                 </div>
             </div>
@@ -941,27 +865,35 @@
             <div x-show="insightTab === 'artikel'" x-cloak class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div class="p-4 rounded-xl bg-emerald-50 dark:bg-gray-900 border border-emerald-200 dark:border-gray-700">
                     <span class="text-gray-500 block">Total Artikel Terbit</span>
-                    <strong class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">24 Artikel</strong>
+                    <strong class="text-2xl font-black text-cipetir-green dark:text-cipetir-gold">{{ $articleStats['published'] }} Artikel</strong>
                 </div>
                 <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
                     <span class="text-gray-500 block">Status Aktif Publikasi</span>
-                    <strong class="text-2xl font-black">100% Aktif</strong>
+                    <strong class="text-2xl font-black">{{ $articleStats['published_pct'] }}% Aktif</strong>
                 </div>
                 <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
                     <span class="text-gray-500 block">Bulan Teraktif Publikasi</span>
-                    <strong class="text-lg font-black text-amber-600">November 2026</strong>
+                    <strong class="text-lg font-black text-amber-600">{{ $articleStats['most_active_month'] }}</strong>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 10. TRANSPARANSI APBDES 3 KOLOM + SILPA (Persis Struktur Referensi!) -->
+    @php
+        $apbYear = $latestFinance?->year ?? date('Y');
+        $apbIncome = $latestFinance?->income ?? 0;
+        $apbExpense = $latestFinance?->expense ?? 0;
+        $apbStart = $latestFinance?->start_bal ?? 0;
+        $apbRemaining = $apbIncome - $apbExpense;
+        $apbExpensePct = $apbIncome > 0 ? round(($apbExpense / $apbIncome) * 100, 1) : 0;
+    @endphp
     <section class="bg-gray-100/90 dark:bg-gray-900 py-14 border-y border-gray-200 dark:border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-wider text-cipetir-emerald">Akuntabilitas Keuangan Desa</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Transparansi APBDes TA 2026</h2>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-cipetir-dark dark:text-white mt-0.5">Transparansi APBDes TA {{ $apbYear }}</h2>
                 </div>
                 <a href="{{ route('transparency.apbdes') }}" class="px-4 py-2.5 rounded-xl bg-cipetir-green hover:bg-cipetir-emerald text-white text-xs font-bold transition">
                     Lihat Detail & Bukti Realisasi
@@ -973,15 +905,15 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm space-y-3">
                     <div class="flex justify-between items-center">
                         <h3 class="text-base font-extrabold text-cipetir-green dark:text-cipetir-gold">Pendapatan</h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-cipetir-green text-xs font-extrabold">100%</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-cipetir-green text-xs font-extrabold">{{ $apbIncome > 0 ? '100%' : '0%' }}</span>
                     </div>
                     <div class="text-xs space-y-1.5">
-                        <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm">Rp 1.850.000.000</strong></div>
-                        <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-cipetir-emerald">Rp 1.850.000.000</strong></div>
-                        <div class="flex justify-between"><span class="text-gray-500">Sisa Dana (setelah Belanja):</span><strong class="text-sm">Rp 430.000.000</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm">Rp {{ number_format($apbIncome, 0, ',', '.') }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-cipetir-emerald">Rp {{ number_format($apbIncome, 0, ',', '.') }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Sisa Dana (setelah Belanja):</span><strong class="text-sm">Rp {{ number_format($apbRemaining, 0, ',', '.') }}</strong></div>
                     </div>
                     <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
-                        <div class="bg-cipetir-emerald h-2.5 rounded-full" style="width: 100%"></div>
+                        <div class="bg-cipetir-emerald h-2.5 rounded-full" style="width: {{ $apbIncome > 0 ? 100 : 0 }}%"></div>
                     </div>
                 </div>
 
@@ -989,15 +921,15 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm space-y-3">
                     <div class="flex justify-between items-center">
                         <h3 class="text-base font-extrabold text-amber-600 dark:text-cipetir-gold">Belanja</h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">76.7%</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">{{ $apbExpensePct }}%</span>
                     </div>
                     <div class="text-xs space-y-1.5">
-                        <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm">Rp 1.850.000.000</strong></div>
-                        <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-amber-600">Rp 1.420.000.000</strong></div>
-                        <div class="flex justify-between"><span class="text-gray-500">Belum Terserap:</span><strong class="text-sm">Rp 430.000.000</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Anggaran:</span><strong class="text-sm">Rp {{ number_format($apbIncome, 0, ',', '.') }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Realisasi:</span><strong class="text-sm text-amber-600">Rp {{ number_format($apbExpense, 0, ',', '.') }}</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Belum Terserap:</span><strong class="text-sm">Rp {{ number_format($apbRemaining, 0, ',', '.') }}</strong></div>
                     </div>
                     <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
-                        <div class="bg-cipetir-gold h-2.5 rounded-full" style="width: 76.7%"></div>
+                        <div class="bg-cipetir-gold h-2.5 rounded-full" style="width: {{ min($apbExpensePct, 100) }}%"></div>
                     </div>
                 </div>
 
@@ -1005,25 +937,28 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm space-y-3">
                     <div class="flex justify-between items-center">
                         <h3 class="text-base font-extrabold text-cipetir-dark dark:text-white">Pembiayaan</h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-extrabold">100%</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-extrabold">{{ $apbStart > 0 ? '100%' : '0%' }}</span>
                     </div>
                     <div class="text-xs space-y-1.5">
-                        <div class="flex justify-between"><span class="text-gray-500">Saldo Awal (SiLPA Lalu):</span><strong class="text-sm">Rp 125.000.000</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Saldo Awal (SiLPA Lalu):</span><strong class="text-sm">Rp {{ number_format($apbStart, 0, ',', '.') }}</strong></div>
                         <div class="flex justify-between"><span class="text-gray-500">Pengeluaran Pembiayaan:</span><strong class="text-sm">Rp 0</strong></div>
-                        <div class="flex justify-between"><span class="text-gray-500">Pembiayaan Netto:</span><strong class="text-sm text-cipetir-emerald">Rp 125.000.000</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Pembiayaan Netto:</span><strong class="text-sm text-cipetir-emerald">Rp {{ number_format($apbStart, 0, ',', '.') }}</strong></div>
                     </div>
                     <div class="w-full bg-gray-100 dark:bg-gray-700 h-2.5 rounded-full">
-                        <div class="bg-cipetir-dark dark:bg-cipetir-goldLight h-2.5 rounded-full" style="width: 100%"></div>
+                        <div class="bg-cipetir-dark dark:bg-cipetir-goldLight h-2.5 rounded-full" style="width: {{ $apbStart > 0 ? 100 : 0 }}%"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Banner SiLPA -->
+            @php
+                $apbSilpa = ($apbStart + $apbIncome) - $apbExpense;
+            @endphp
             <div class="bg-cipetir-dark text-white rounded-2xl p-5 border-2 border-cipetir-gold flex flex-wrap items-center justify-between gap-4">
                 <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-cipetir-goldLight">
-                    SiLPA (Sisa Lebih Perhitungan Anggaran) Berjalan TA 2026
+                    SiLPA (Sisa Lebih Perhitungan Anggaran) Berjalan TA {{ $apbYear }}
                 </span>
-                <span class="text-xl sm:text-2xl font-black text-white">Rp 555.000.000</span>
+                <span class="text-xl sm:text-2xl font-black text-white">Rp {{ number_format($apbSilpa, 0, ',', '.') }}</span>
             </div>
         </div>
     </section>
