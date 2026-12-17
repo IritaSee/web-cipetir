@@ -37,7 +37,7 @@ class ServiceController extends Controller
 
         Service::query()->create([
             'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']).'-'.Str::random(4),
+            'slug' => Str::substr(Str::slug($validated['name']), 0, 250).'-'.Str::random(4),
             'description' => $validated['description'],
             'requirements' => $this->splitLines($validated['requirements_text']),
             'procedure' => $this->splitLines($validated['procedure_text']),
