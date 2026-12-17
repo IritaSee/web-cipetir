@@ -13,15 +13,9 @@ class ComplaintController extends Controller
 {
     public function index(): View
     {
-        $sampleTicket = Complaint::query()->latest('id')->first();
-
-        $tickets = $sampleTicket ? [
-            $sampleTicket->ticket_code => $this->formatTicket($sampleTicket),
-        ] : [];
-
         return view('complaints.index', [
-            'initialTickets' => $tickets,
-            'defaultTicketCode' => $sampleTicket?->ticket_code ?? '',
+            'initialTickets' => [],
+            'defaultTicketCode' => '',
         ]);
     }
 
