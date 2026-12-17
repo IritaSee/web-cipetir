@@ -111,7 +111,7 @@ class ComplaintController extends Controller
             'category' => $complaint->category,
             'subject' => $complaint->subject,
             'status' => $complaint->status,
-            'updated_at' => $complaint->updated_at?->translatedFormat('d M Y, H:i').' WIB',
+            'updated_at' => $complaint->updated_at?->copy()->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i').' WIB',
             'admin_response' => $complaint->admin_response ?? 'Laporan Anda telah masuk ke sistem pelayanan Desa Cipetir dan sedang menunggu verifikasi perangkat desa terkait.',
         ];
     }
