@@ -45,7 +45,7 @@ class PageController extends Controller
             'header_image' => $imagePath,
             'event_date' => $validated['event_date'] ?? null,
             'location' => $validated['location'] ?? null,
-            'is_published' => $request->boolean('is_published', true),
+            'is_published' => $request->boolean('is_published'),
         ]);
 
         return back()->with('success', 'Konten berita/halaman berhasil ditambahkan.');
