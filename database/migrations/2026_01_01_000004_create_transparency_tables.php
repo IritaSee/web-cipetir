@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('title');
             $table->bigInteger('amount');
             $table->unsignedTinyInteger('progress_pct')->default(0);
-            $table->string('photo_url')->nullable();
+            $table->string('photo_url', 500)->nullable();
             $table->text('info')->nullable();
             $table->timestamps();
         });
