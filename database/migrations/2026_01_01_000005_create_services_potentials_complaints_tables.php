@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('owner_or_manager');
             $table->string('contact_phone');
             $table->string('location_address');
-            $table->string('thumbnail_url')->nullable();
+            $table->string('thumbnail_url', 500)->nullable();
             $table->boolean('is_featured')->default(false);
             $table->timestamps();
         });
