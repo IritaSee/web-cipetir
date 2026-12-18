@@ -5,40 +5,70 @@
 @section('content')
 <div x-data="{
     form: { sender_name: '', sender_phone: '', category: '', subject: '', message: '' },
-    submittedTicket: null,
-    ticketInput: 'CPT-2026-001',
-    tickets: {
-        'CPT-2026-001': {
-            ticket_code: 'CPT-2026-001',
-            category: 'Infrastruktur & Jalan',
-            subject: 'Perbaikan Saluran Drainase RT 03 Kp. Babakan',
-            status: 'Diproses',
-            updated_at: '29 Nov 2026, 14:30 WIB',
-            admin_response: 'Laporan telah diterima Kasi Kesejahteraan & Pembangunan. Tim teknis desa dijadwalkan melakukan peninjauan lokasi bersama Ketua RT 03.'
+    submittedTicket: @js(session('submittedTicket')),
+    ticketInput: @js($defaultTicketCode ?: 'CPT-2026-001'),
+    tickets: @js($initialTickets),
+    result: null,
+    submitting: false,
+    errorMessage: '',
+    init() {
+        const tracked = @js(session('trackedTicket'));
+        if (tracked) {
+            this.tickets[tracked.ticket_code] = tracked;
+            this.result = tracked;
+        } else if (this.ticketInput && this.tickets[this.ticketInput]) {
+            this.result = this.tickets[this.ticketInput];
         }
     },
-    result: null,
-    init() {
-        this.result = this.tickets['CPT-2026-001'];
+    async submitComplaint() {
+        this.submitting = true;
+        this.errorMessage = '';
+        try {
+            const res = await fetch('{{ route('complaints.store') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify(this.form)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                this.errorMessage = data.message || 'Gagal mengirim laporan. Periksa kembali isian Anda.';
+                return;
+            }
+            const t = data.ticket;
+            this.tickets[t.ticket_code] = t;
+            this.submittedTicket = t.ticket_code;
+            this.ticketInput = t.ticket_code;
+            this.result = t;
+            this.form = { sender_name: '', sender_phone: '', category: '', subject: '', message: '' };
+        } catch (e) {
+            this.errorMessage = 'Terjadi kesalahan jaringan saat mengirim laporan.';
+        } finally {
+            this.submitting = false;
+        }
     },
-    submitComplaint() {
-        const newCode = 'CPT-2026-00' + (Object.keys(this.tickets).length + 1);
-        this.tickets[newCode] = {
-            ticket_code: newCode,
-            category: this.form.category,
-            subject: this.form.subject,
-            status: 'Menunggu Verifikasi',
-            updated_at: 'Baru saja',
-            admin_response: 'Laporan Anda telah masuk ke sistem pelayanan Desa Cipetir dan sedang menunggu verifikasi perangkat desa terkait.'
-        };
-        this.submittedTicket = newCode;
-        this.ticketInput = newCode;
-        this.result = this.tickets[newCode];
-        this.form = { sender_name: '', sender_phone: '', category: '', subject: '', message: '' };
-    },
-    checkTicket() {
+    async checkTicket() {
         const key = this.ticketInput.trim().toUpperCase();
-        this.result = this.tickets[key] ? this.tickets[key] : 'not_found';
+        if (!key) {
+            this.result = 'not_found';
+            return;
+        }
+        try {
+            const res = await fetch('{{ route('complaints.track') }}?ticket_code=' + encodeURIComponent(key), {
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) {
+                this.result = 'not_found';
+                return;
+            }
+            const data = await res.json();
+            this.result = data.found ? data.ticket : 'not_found';
+        } catch (e) {
+            this.result = this.tickets[key] ? this.tickets[key] : 'not_found';
+        }
     }
 }">
     <!-- Header Banner -->

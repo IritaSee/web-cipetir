@@ -3,65 +3,6 @@
 @section('title', 'Struktur & Lembaga Desa - Desa Cipetir Kab. Sukabumi')
 
 @section('content')
-@php
-    $pemdesTop = [
-        'name' => 'H. ENDANG SURYANA, S.IP.',
-        'title' => 'Kepala Desa Cipetir',
-        'period' => 'Periode 2024 - 2032',
-        'tugas' => 'Memimpin penyelenggaraan Pemerintahan Desa, pelaksanaan pembangunan, pembinaan kemasyarakatan, dan pemberdayaan masyarakat Desa Cipetir.',
-    ];
-
-    $pemdesSekdes = [
-        'name' => 'DEDEN KURNIAWAN, S.Pd.',
-        'title' => 'Sekretaris Desa (Sekdes)',
-        'period' => 'Sekretariat Desa',
-        'tugas' => 'Membantu Kepala Desa dalam bidang administrasi pemerintahan, perencanaan program, dan koordinasi pelaksanaan tugas perangkat desa.',
-    ];
-
-    $pemdesStaff = [
-        ['name' => 'SITI AMINAH, A.Md.', 'title' => 'Kaur Keuangan', 'group' => 'Kepala Urusan', 'tugas' => 'Melaksanakan fungsi kebendaharaan, pengelolaan APBDes, verifikasi administrasi keuangan, dan pelaporan realisasi anggaran.'],
-        ['name' => 'RIZKI RAMADHAN', 'title' => 'Kaur Tata Usaha & Umum', 'group' => 'Kepala Urusan', 'tugas' => 'Mengelola ketatausahaan, tata naskah dinas, administrasi surat-menyurat, arsip, serta inventaris aset desa.'],
-        ['name' => 'ASEP HIDAYATULLAH', 'title' => 'Kaur Perencanaan', 'group' => 'Kepala Urusan', 'tugas' => 'Mengkoordinasikan penyusunan rencana pembangunan desa (RPJMDes, RKPDes) dan monitoring evaluasi kegiatan.'],
-        ['name' => 'UJANG SUPRIATNA', 'title' => 'Kasi Pemerintahan', 'group' => 'Kepala Seksi', 'tugas' => 'Menyusun rancangan produk hukum desa, pembinaan administrasi kependudukan, pertanahan, dan ketertiban wilayah.'],
-        ['name' => 'CECEP FIRMANSYAH', 'title' => 'Kasi Kesejahteraan', 'group' => 'Kepala Seksi', 'tugas' => 'Melaksanakan pembangunan sarana prasarana perdesaan, bidang pendidikan, kesehatan, dan pemberdayaan ekonomi.'],
-        ['name' => 'NENG LILIS SURYANI', 'title' => 'Kasi Pelayanan', 'group' => 'Kepala Seksi', 'tugas' => 'Melaksanakan pelayanan administrasi surat warga, penyuluhan hak dan kewajiban masyarakat, serta kesejahteraan sosial.'],
-        ['name' => 'USEP SAEPUDIN', 'title' => 'Kepala Dusun I (Cipetir Kulon)', 'group' => 'Kewilayahan', 'tugas' => 'Membantu Kepala Desa dalam pelaksanaan tugas pemerintahan dan pembangunan di wilayah Kedusunan Cipetir Kulon.'],
-        ['name' => 'MAMAN ABDURRAHMAN', 'title' => 'Kepala Dusun II (Cipetir Wetan)', 'group' => 'Kewilayahan', 'tugas' => 'Membantu Kepala Desa dalam pelaksanaan tugas pemerintahan dan pembangunan di wilayah Kedusunan Cipetir Wetan.'],
-    ];
-
-    $institutions = [
-        [
-            'institution_type' => 'BPD',
-            'institution_name' => 'Badan Permusyawaratan Desa (BPD)',
-            'desc' => 'Lembaga perwujudan demokrasi dalam penyelenggaraan pemerintahan desa, membahas dan menyepakati Rancangan Peraturan Desa bersama Kepala Desa, serta menyalurkan aspirasi masyarakat.',
-            'members' => [
-                ['name' => 'Drs. H. Ahmad Fauzi', 'title' => 'Ketua BPD'],
-                ['name' => 'Yayan Mulyana', 'title' => 'Wakil Ketua BPD'],
-                ['name' => 'Rina Marlina, S.E.', 'title' => 'Sekretaris BPD'],
-            ]
-        ],
-        [
-            'institution_type' => 'LPM',
-            'institution_name' => 'Lembaga Pemberdayaan Masyarakat (LPM)',
-            'desc' => 'Mitra strategis Pemerintah Desa dalam menampung dan mewujudkan aspirasi serta kebutuhan masyarakat di bidang pembangunan partisipatif.',
-            'members' => [
-                ['name' => 'H. Tatang Suhendra', 'title' => 'Ketua LPM'],
-                ['name' => 'Dodi Setiawan', 'title' => 'Sekretaris LPM'],
-                ['name' => 'Hj. Ai Rohaeti', 'title' => 'Bendahara LPM'],
-            ]
-        ],
-        [
-            'institution_type' => 'Karang Taruna',
-            'institution_name' => 'Karang Taruna Tunas Cipetir',
-            'desc' => 'Wadah pengembangan generasi muda desa yang bergerak di bidang kesejahteraan sosial, olahraga, pelestarian lingkungan, dan kewirausahaan pemuda.',
-            'members' => [
-                ['name' => 'Ilham Nugraha', 'title' => 'Ketua Karang Taruna'],
-                ['name' => 'Fajar Sidik', 'title' => 'Wakil Ketua'],
-                ['name' => 'Wulan Sari', 'title' => 'Sekretaris'],
-            ]
-        ],
-    ];
-@endphp
 
 <div x-data="{ activeTab: 'pemdes', selectedPerson: null }">
     <!-- Header Banner -->

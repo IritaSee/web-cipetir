@@ -13,13 +13,19 @@
             <p class="text-xs text-emerald-100 mt-1">Sistem Informasi Manajemen Pemerintah Desa Cipetir</p>
         </div>
 
-        <form action="#" method="POST" class="p-6 sm:p-8 space-y-5">
+        <form action="{{ route('login.attempt') }}" method="POST" class="p-6 sm:p-8 space-y-5">
             @csrf
+            @if ($errors->any())
+                <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
+                    {{ $errors->first() }}
+                </div>
+            @endif
             <div>
                 <label class="block text-xs font-extrabold uppercase text-gray-600 dark:text-gray-300 mb-1.5">Username / Email Perangkat</label>
                 <input 
                     type="text" 
                     name="email" 
+                    value="{{ old('email') }}"
                     required 
                     placeholder="admin@cipetir-sukabumi.desa.id" 
                     class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm outline-none focus:border-cipetir-green"
